@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { whatsappLink } from "@/lib/site-config";
 
-const TITLE = "Avora Digital — Sites profissionais e aplicativos sob medida";
+const TITLE = "Avora Digital — Landing pages, sites institucionais e apps para empreendedores";
 const DESC =
   "Landing pages a partir de R$600, sites institucionais de R$1.000 a R$2.000 e aplicativos simples. Peça seu diagnóstico gratuito.";
 
@@ -66,7 +66,7 @@ function Index() {
       <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na Avora Digital.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><MessageCircle aria-hidden /></a>
       <footer className="border-t border-border px-5 py-10 text-center text-sm text-muted-foreground">
         <p className="font-display font-extrabold text-foreground">Avora <span className="text-primary">Digital</span></p>
-        <p className="mt-2">Sites, landing pages e aplicativos para negócios locais.</p>
+        <p className="mt-2">Landing pages, sites institucionais e apps para empreendedores.</p>
         <p className="mt-4">© {new Date().getFullYear()} Avora Digital</p>
       </footer>
     </div>
@@ -107,7 +107,7 @@ function Hero() {
             Seu negócio merece um site <span className="text-primary">à altura da sua qualidade.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Criamos experiências digitais que apresentam seu trabalho com clareza, valorizam sua marca e facilitam o contato de novos clientes. Sites, landing pages e aplicativos feitos para o seu negócio.
+            Criamos landing pages para transformar interesse em pedidos de orçamento, sites institucionais para valorizar sua marca e aplicativos para simplificar a rotina de empreendedores.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#diagnostico" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-bold text-primary-foreground shadow-glow hover:opacity-90">
@@ -117,7 +117,7 @@ function Hero() {
               Ver preços
             </a>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">Landing pages a partir de R$600.</p>
+          <p className="mt-4 text-sm text-muted-foreground">Especialidade em landing pages · a partir de R$600.</p>
         </div>
         <DeviceMockup />
       </div>
@@ -186,9 +186,9 @@ function Beneficios() {
 }
 
 const ofertas = [
-  { icon: LayoutTemplate, nome: "Landing page", preco: "a partir de R$600", desc: "Uma página focada em uma oferta, ideal para campanhas e para o link da bio.", itens: ["Página única focada em conversão", "Botão de WhatsApp", "Pronta para Google e celular"], destaque: true },
-  { icon: Building2, nome: "Site institucional", preco: "R$1.000 a R$2.000", desc: "Site completo com páginas de serviços, sobre e contato para fortalecer sua marca.", itens: ["Várias páginas", "Estrutura para o Google", "Formulário de contato"], destaque: false },
-  { icon: AppWindow, nome: "Aplicativo simples", preco: "a partir de R$500", desc: "Ferramentas sob medida, como agendamentos ou catálogos. Escopo sob avaliação.", itens: ["Funciona no navegador e celular", "Escopo definido com você", "Valor final após avaliação"], destaque: false },
+  { icon: LayoutTemplate, nome: "Landing pages", preco: "a partir de R$600", desc: "Uma página focada em uma oferta, ideal para campanhas e para o link da bio.", itens: ["Página única focada em conversão", "Botão de WhatsApp", "Pronta para Google e celular"], destaque: true },
+  { icon: Building2, nome: "Sites institucionais", preco: "R$1.000 a R$2.000", desc: "Site completo com páginas de serviços, sobre e contato para fortalecer sua marca.", itens: ["Várias páginas", "Estrutura para o Google", "Formulário de contato"], destaque: false },
+  { icon: AppWindow, nome: "Apps para empreendedores", preco: "a partir de R$500", desc: "Ferramentas sob medida, como agendamentos ou catálogos. Escopo sob avaliação.", itens: ["Funciona no navegador e celular", "Escopo definido com você", "Valor final após avaliação"], destaque: false },
 ];
 
 function Ofertas() {
@@ -197,7 +197,7 @@ function Ofertas() {
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Ofertas</p>
-          <h2 id="o-t" className="mt-3 text-3xl font-black sm:text-4xl">Preços claros, sem surpresa</h2>
+          <h2 id="o-t" className="mt-3 text-3xl font-black sm:text-4xl">Escolha a solução ideal para seu negócio</h2>
           <p className="mt-4 text-muted-foreground">Valores de referência. O orçamento final depende do seu projeto.</p>
         </div>
         <div className="mt-12 grid gap-5 lg:grid-cols-3">

@@ -437,8 +437,8 @@ function Diagnostico() {
       <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Diagnóstico gratuito</p>
-          <h2 id="g-t" className="mt-3 text-3xl font-black sm:text-4xl">Descubra o que falta para o cliente te encontrar</h2>
-          <p className="mt-4 text-muted-foreground">Conte o que você precisa. Vamos conversar pelo WhatsApp e definir a melhor solução para seu negócio.</p>
+          <h2 id="g-t" className="mt-3 text-3xl font-black sm:text-4xl">Pare de perder tempo e dinheiro por falta de um site profissional.</h2>
+          <p className="mt-4 text-muted-foreground">Entre em contato com a Avora Digital e descubra como uma presença digital profissional pode ajudar sua empresa a conquistar novas oportunidades.</p>
         </div>
         <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-border bg-card p-6">
           {(["segmento", "nome", "contato"] as const).map((k) => {
@@ -458,7 +458,7 @@ function Diagnostico() {
             {CTA} <ArrowRight className="h-5 w-5" aria-hidden />
           </button>
           <div aria-live="polite" className="mt-4 text-sm">
-            {status === "sent" && <p className="text-primary">Abrimos o WhatsApp com sua mensagem. É só tocar em enviar.</p>}
+            {status === "sent" && <p className="text-primary">Continue no WhatsApp e toque em enviar para iniciar a conversa.</p>}
             {status === "unconfigured" && <p className="text-muted-foreground">O envio ainda não está configurado: o número de WhatsApp desta página não foi definido. Seus dados não foram enviados.</p>}
           </div>
         </form>

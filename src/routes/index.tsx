@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
-  ArrowRight, Search, Smartphone, Gauge, ShieldCheck, MessageCircle, LayoutTemplate,
-  Building2, AppWindow, Check, ChevronDown,
+  ArrowRight, Search, Smartphone, MessageCircle, LayoutTemplate,
+  Building2, AppWindow, Check, ChevronDown, Code, Palette, Cpu,
+  Target, Zap, SlidersHorizontal,
 } from "lucide-react";
 import { whatsappLink } from "@/lib/site-config";
 
@@ -60,7 +61,7 @@ function Index() {
         <AppsDestaque />
         <Demos />
         <Especialidades />
-        <Beneficios />
+        <Diferenciais />
         <Ofertas />
         <Processo />
         <Faq />
@@ -139,13 +140,15 @@ function DeviceMockup() {
   );
 }
 
-const beneficios = [
-  { icon: Search, t: "Pronto para o Google", d: "Títulos, descrições, estrutura de dados e páginas organizadas para buscadores entenderem seu negócio." },
-  { icon: Smartphone, t: "Feito para o celular", d: "Pensado primeiro para a tela do celular, de onde vem a maior parte de quem chega pelo Instagram." },
-  { icon: Gauge, t: "Carrega rápido", d: "Código leve e imagens otimizadas: menos espera, menos gente desistindo antes de ver sua oferta." },
-  { icon: MessageCircle, t: "Contato em um toque", d: "Botões que levam direto para o seu WhatsApp ou formulário, sem o cliente se perder." },
-  { icon: ShieldCheck, t: "Seguro (HTTPS)", d: "Endereço com cadeado de segurança, que passa confiança e é exigido pelos navegadores." },
-  { icon: LayoutTemplate, t: "Acessível", d: "Contraste, textos legíveis e navegação por teclado para atender todo tipo de visitante." },
+const diferenciais = [
+  { icon: Code, t: "Desenvolvimento personalizado", d: "Cada projeto é construído do zero para o seu negócio, sem modelo pronto genérico." },
+  { icon: Palette, t: "Design profissional", d: "Layout moderno, alinhado à identidade da sua marca e pensado para passar confiança." },
+  { icon: MessageCircle, t: "Atendimento direto", d: "Você fala direto com quem desenvolve o projeto, sem intermediários e sem enrolação." },
+  { icon: Cpu, t: "Tecnologia moderna", d: "Ferramentas e tecnologias atuais para um site rápido, seguro e fácil de atualizar." },
+  { icon: Smartphone, t: "Experiência mobile", d: "O site é pensado primeiro para o celular, de onde vem a maior parte dos seus clientes." },
+  { icon: Target, t: "Foco em conversão", d: "Cada página é estruturada para transformar visitas em pedidos de orçamento e contatos." },
+  { icon: Zap, t: "Agilidade no desenvolvimento", d: "Processo enxuto e comunicação direta para colocar seu projeto no ar sem demora." },
+  { icon: SlidersHorizontal, t: "Soluções adaptadas ao negócio", d: "Recursos e estrutura escolhidos conforme o que o seu negócio realmente precisa." },
 ];
 
 function SectionTitle({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
@@ -158,16 +161,16 @@ function SectionTitle({ kicker, title, sub }: { kicker: string; title: string; s
   );
 }
 
-function Beneficios() {
+function Diferenciais() {
   return (
-    <section aria-labelledby="b-t" className="bg-light px-5 py-20 text-light-foreground">
+    <section id="diferenciais" aria-labelledby="d-t" className="scroll-mt-20 bg-light px-5 py-20 text-light-foreground">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Benefícios</p>
-          <h2 id="b-t" className="mt-3 text-3xl font-black sm:text-4xl">O que seu site precisa ter para trabalhar por você</h2>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Diferenciais</p>
+          <h2 id="d-t" className="mt-3 text-3xl font-black sm:text-4xl">Por que empresas escolhem a Avora</h2>
         </div>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {beneficios.map(({ icon: Icon, t, d }) => (
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {diferenciais.map(({ icon: Icon, t, d }) => (
             <li key={t} className="rounded-2xl border border-light-foreground/10 p-6">
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-light-foreground text-primary"><Icon className="h-5 w-5" aria-hidden /></span>
               <h3 className="mt-4 text-lg font-extrabold">{t}</h3>
@@ -330,20 +333,30 @@ function Demos() {
 
 function Especialidades() {
   return <section className="px-5 py-20"><div className="mx-auto max-w-6xl"><SectionTitle kicker="Soluções por segmento" title="Cada negócio tem uma história diferente" sub="Adaptamos a experiência digital ao seu público e ao seu serviço."/><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[
-    ["Clínicas e estética","Apresente tratamentos e facilite pedidos de avaliação."],
-    ["Advogados","Explique suas áreas de atuação com clareza e sobriedade."],
-    ["Corretores","Organize imóveis e facilite o contato de interessados."],
-    ["Personal trainers","Apresente planos, especialidades e horários."],
-    ["Comércio e serviços","Mostre produtos, serviços e canais de atendimento."],
-    ["Empreendedores","Transforme uma ideia em uma ferramenta digital."]
+    ["Advocacia","Apresente áreas de atuação e facilite o primeiro contato do cliente."],
+    ["Medicina","Apresente especialidades e facilite o agendamento de consultas."],
+    ["Odontologia","Mostre tratamentos e facilite pedidos de avaliação."],
+    ["Estética","Apresente procedimentos e facilite pedidos de orçamento."],
+    ["Barbearias","Mostre serviços e horários, e facilite o agendamento."],
+    ["Salões de beleza","Apresente serviços e pacotes, e facilite o agendamento."],
+    ["Engenharia","Apresente projetos e serviços com uma vitrine profissional."],
+    ["Arquitetura","Mostre portfólio e projetos com uma apresentação visual forte."],
+    ["Mercado imobiliário","Organize imóveis e facilite o contato de interessados."],
+    ["Academias","Apresente planos, horários e modalidades."],
+    ["Profissionais liberais","Apresente sua atuação e facilite o contato de novos clientes."],
+    ["Prestadores de serviços","Mostre serviços, áreas atendidas e canais de contato."],
+    ["Empreendedores digitais","Transforme uma ideia em uma ferramenta digital para vender."]
   ].map(([title,desc])=><article key={title} className="rounded-2xl border border-border p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{desc}</p><a href="#diagnostico" className="mt-5 inline-block text-sm font-semibold text-primary">Conversar sobre meu projeto ↗</a></article>)}</div></div></section>;
 }
 
 const passos = [
-  { t: "Diagnóstico", d: "Você conta sobre seu negócio e o que precisa. Analisamos sua presença atual." },
-  { t: "Proposta", d: "Enviamos escopo, prazo e valor por escrito antes de começar." },
-  { t: "Criação", d: "Desenvolvemos o layout e o conteúdo, com ajustes a partir do seu retorno." },
-  { t: "No ar", d: "Publicamos no seu domínio e configuramos o contato pelo WhatsApp." },
+  { t: "Conversa e diagnóstico", d: "Você conta sobre seu negócio e o que precisa. Analisamos sua presença atual." },
+  { t: "Entendimento das necessidades", d: "Entendemos o que seu negócio precisa e o que seus clientes procuram." },
+  { t: "Definição do projeto", d: "Definimos juntos o escopo, as páginas e as funcionalidades do projeto." },
+  { t: "Criação do design", d: "Criamos o layout alinhado à identidade da sua marca." },
+  { t: "Desenvolvimento", d: "Construímos o site ou aplicativo com a estrutura combinada." },
+  { t: "Apresentação e ajustes", d: "Você revisa o projeto e ajustamos os detalhes antes da entrega." },
+  { t: "Publicação e entrega", d: "Publicamos no seu domínio e configuramos o contato pelo WhatsApp." },
 ];
 
 function Processo() {
@@ -375,6 +388,13 @@ const faqs = [
   { q: "Como é feito o orçamento?", a: "Depois do diagnóstico, enviamos uma proposta por escrito com escopo, prazo e valor. Os preços desta página são referências iniciais." },
   { q: "Por que o aplicativo tem escopo sob avaliação?", a: "Cada aplicativo tem funções diferentes. Avaliamos o que você precisa para definir o valor final, a partir de R$500." },
   { q: "Vou conseguir aparecer no Google?", a: "Entregamos o site com a base técnica que o Google valoriza. A posição nas buscas depende também de concorrência e conteúdo, por isso não prometemos posições." },
+  { q: "Quais são os valores?", a: "Landing pages a partir de R$600, sites institucionais de R$1.000 a R$2.000 e aplicativos a partir de R$500. Esses são valores de referência: o orçamento final é enviado por escrito, após o diagnóstico." },
+  { q: "Qual é o prazo de entrega?", a: "O prazo depende do escopo de cada projeto e é definido na proposta por escrito, após o diagnóstico. Não trabalhamos com prazo fixo antes de conhecer o projeto." },
+  { q: "A manutenção está inclusa?", a: "A manutenção é combinada na proposta, conforme o que o seu projeto precisa. Depois do diagnóstico, explicamos as opções e os custos antes de você fechar." },
+  { q: "O site é personalizado para o meu negócio?", a: "Sim. Cada projeto é desenvolvido de forma personalizada, com design e conteúdo alinhados à identidade do seu negócio." },
+  { q: "Como funciona um aplicativo da Avora?", a: "Os aplicativos são ferramentas sob medida para o seu negócio, como agendamento, catálogo de serviços, gestão de clientes e organização de tarefas. O escopo e o valor final são definidos após a avaliação do que você precisa, a partir de R$500." },
+  { q: "Quais são as formas de pagamento?", a: "As formas de pagamento são apresentadas na proposta por escrito, após o diagnóstico, conforme o escopo do projeto." },
+  { q: "E o suporte depois da entrega?", a: "O suporte é combinado na proposta, conforme o projeto. Depois da entrega, você tem um canal direto para falar sobre o seu site ou aplicativo." },
 ];
 
 function Faq() {
@@ -383,7 +403,7 @@ function Faq() {
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Dúvidas frequentes</p>
-          <h2 id="f-t" className="mt-3 text-3xl font-black sm:text-4xl">Domínio, hospedagem e orçamento</h2>
+          <h2 id="f-t" className="mt-3 text-3xl font-black sm:text-4xl">Preços, prazos e como funciona</h2>
         </div>
         <div className="mt-10 divide-y divide-light-foreground/10 rounded-2xl border border-light-foreground/10">
           {faqs.map((f) => (

@@ -55,6 +55,7 @@ function Index() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <LandingDestaque />
         <Demos />
         <Especialidades />
         <Beneficios />
@@ -185,8 +186,31 @@ function Beneficios() {
   );
 }
 
+function LandingDestaque() {
+  return <section aria-labelledby="lp-title" className="border-y border-border px-5 py-20">
+    <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-primary">Nossa especialidade · Landing pages</p>
+        <h2 id="lp-title" className="mt-4 text-4xl font-black sm:text-5xl">Você atrai a atenção. Sua página ajuda a transformar interesse em clientes.</h2>
+        <p className="mt-5 text-lg text-muted-foreground">Não desperdice o interesse de quem chega pelo Instagram, Google ou anúncios. Apresente sua oferta, esclareça dúvidas e facilite o pedido de orçamento em uma única página.</p>
+        <ul className="mt-6 space-y-3">{["Uma oferta clara e uma ação principal","Design adaptado ao celular","Contato direto pelo WhatsApp","Estrutura para campanhas e mensuração"].map(item=><li key={item} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-primary" aria-hidden />{item}</li>)}</ul>
+        <p className="mt-7 text-sm text-muted-foreground">Projetos a partir de <strong className="text-foreground">R$600</strong>. Valor final conforme escopo.</p>
+        <a href="#diagnostico" className="mt-5 inline-flex rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground">Quero minha landing page <ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a>
+      </div>
+      <div className="rounded-3xl border border-primary/30 bg-card p-7 sm:p-10">
+        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Como funciona</p>
+        {[
+          ["01","Atenção","O cliente chega pelo seu anúncio, perfil ou busca."],
+          ["02","Interesse","A página apresenta seu serviço e responde às principais dúvidas."],
+          ["03","Contato","O visitante encontra um caminho claro para solicitar orçamento."]
+        ].map(([n,t,d])=><div key={n} className="mt-6 flex gap-4 border-t border-border pt-6"><span className="font-display text-2xl font-black text-primary">{n}</span><div><h3 className="text-xl font-bold">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p></div></div>)}
+      </div>
+    </div>
+  </section>;
+}
+
 const ofertas = [
-  { icon: LayoutTemplate, nome: "Landing pages", preco: "a partir de R$600", desc: "Uma página focada em uma oferta, ideal para campanhas e para o link da bio.", itens: ["Página única focada em conversão", "Botão de WhatsApp", "Pronta para Google e celular"], destaque: true },
+  { icon: LayoutTemplate, nome: "Landing pages", preco: "a partir de R$600", desc: "Nossa especialidade: uma página dedicada a apresentar sua oferta e facilitar pedidos de orçamento vindos de anúncios, redes sociais ou buscas.", itens: ["Página única focada em conversão", "Botão de WhatsApp", "Estrutura para SEO e design responsivo"], destaque: true },
   { icon: Building2, nome: "Sites institucionais", preco: "R$1.000 a R$2.000", desc: "Site completo com páginas de serviços, sobre e contato para fortalecer sua marca.", itens: ["Várias páginas", "Estrutura para o Google", "Formulário de contato"], destaque: false },
   { icon: AppWindow, nome: "Apps para empreendedores", preco: "a partir de R$500", desc: "Ferramentas sob medida, como agendamentos ou catálogos. Escopo sob avaliação.", itens: ["Funciona no navegador e celular", "Escopo definido com você", "Valor final após avaliação"], destaque: false },
 ];

@@ -77,24 +77,16 @@ function Index() {
 }
 
 function Header() {
-  return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <a href="#conteudo" className="font-display text-lg font-black tracking-tight">
-          Avora <span className="text-primary">Digital</span>
-        </a>
-        <nav aria-label="Principal" className="hidden gap-6 text-sm text-muted-foreground md:flex">
-          <a href="#ofertas" className="hover:text-foreground">Ofertas</a>
-          <a href="#demos" className="hover:text-foreground">Demonstrações</a>
-          <a href="#processo" className="hover:text-foreground">Processo</a>
-          <a href="#faq" className="hover:text-foreground">Dúvidas</a>
-        </nav>
-        <a href="#diagnostico" className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">
-          Diagnóstico
-        </a>
-      </div>
-    </header>
-  );
+  const [open,setOpen]=useState(false);
+  const links=[["#ofertas","Serviços e preços"],["#demos","Portfólio"],["#processo","Como funciona"],["#faq","Dúvidas"]];
+  return <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+    <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
+      <a href="#conteudo" onClick={()=>setOpen(false)} className="font-display text-lg font-black tracking-tight">Avora <span className="text-primary">Digital</span></a>
+      <nav aria-label="Principal" className="hidden gap-6 text-sm text-muted-foreground md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:text-foreground">{label}</a>)}</nav>
+      <div className="flex shrink-0 items-center gap-2"><a href="#diagnostico" onClick={()=>setOpen(false)} className="rounded-full bg-primary px-3 py-3 text-xs font-bold text-primary-foreground sm:text-sm">Orçamento</a><button type="button" aria-expanded={open} aria-controls="mobile-nav" aria-label={open?"Fechar menu":"Abrir menu"} onClick={()=>setOpen(!open)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-border md:hidden">{open?<span aria-hidden className="text-2xl">×</span>:<span aria-hidden className="text-xl">☰</span>}</button></div>
+    </div>
+    <nav id="mobile-nav" aria-label="Menu móvel" hidden={!open} className="border-t border-border px-4 pb-4 md:hidden">{links.map(([href,label])=><a key={href} href={href} onClick={()=>setOpen(false)} className="block border-b border-border py-4 text-sm font-semibold">{label}</a>)}</nav>
+  </header>;
 }
 
 function Hero() {

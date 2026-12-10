@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Central de Marketing N1 — Sites e landing pages" },
+      { title: "Avora Digital — Sites e landing pages" },
       { name: "description", content: "Sites, landing pages e aplicativos para seu negócio ser encontrado no Google." },
-      { name: "author", content: "Central de Marketing N1" },
-      { property: "og:title", content: "Central de Marketing N1" },
+      { name: "author", content: "Avora Digital" },
+      { property: "og:title", content: "Avora Digital" },
       { property: "og:description", content: "Sites, landing pages e aplicativos para seu negócio ser encontrado no Google." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -305,6 +305,7 @@ function Demos() {
   const [mobile,setMobile]=useState(false);
   const [page,setPage]=useState("Início");
   const demo=demos[active];
+  const beneficiosProjeto=["Facilite pedidos de avaliação para seus tratamentos.","Apresente sua atuação com clareza e profissionalismo.","Organize seus imóveis e facilite o contato de interessados.","Simplifique agendamentos e organize seu atendimento."];
   const descriptions=[
     ["Uma experiência de cuidado individual, com apresentação dos tratamentos e convite para avaliação.","Conheça os cuidados disponíveis e escolha o que deseja conhecer melhor."],
     ["Uma apresentação sóbria das áreas de atuação, com informações claras e acesso ao atendimento.","Conheça as áreas de atuação deste escritório fictício."],
@@ -313,9 +314,9 @@ function Demos() {
   ];
   return <section id="demos" className="scroll-mt-20 border-y border-border bg-card px-5 py-20">
     <div className="mx-auto max-w-6xl">
-      <SectionTitle kicker="Estúdio de projetos" title="Imagine seu negócio com uma presença digital assim" sub="Explore quatro projetos conceituais, com navegação e interações demonstrativas. Não representam clientes reais."/>
+      <SectionTitle kicker="Estúdio de projetos" title="Veja como seu negócio pode conquistar mais oportunidades online" sub="Escolha seu segmento e experimente uma solução digital. Os quatro projetos são demonstrações fictícias, não trabalhos de clientes."/>
       <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">{demos.map((item,i)=><button key={item.seg} type="button" aria-pressed={active===i} onClick={()=>{setActive(i);setSelected("");setPage("Início");}} className={`rounded-xl border p-4 text-left ${active===i?"border-primary bg-background":"border-border"}`}><span className="block text-xs text-muted-foreground">PROJETO 0{i+1}</span><span className="mt-2 block font-bold">{item.seg}</span><span className="mt-1 block text-xs text-muted-foreground">{i===0?"Landing page":i===3?"Aplicativo web":"Site institucional"}</span></button>)}</div>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-muted-foreground">Prévia interativa · {demo.marca}</p><div className="flex gap-2">{["Computador","Celular"].map((t,i)=><button key={t} type="button" aria-pressed={mobile===(i===1)} onClick={()=>setMobile(i===1)} className={`rounded-full border px-4 py-2 text-xs font-bold ${mobile===(i===1)?"bg-primary text-primary-foreground":"border-border"}`}>{t}</button>)}</div></div>
+      <p className="mt-6 text-lg font-semibold">{beneficiosProjeto[active]}</p><div className="mt-6 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-muted-foreground">Prévia interativa · {demo.marca}</p><div className="flex gap-2">{["Computador","Celular"].map((t,i)=><button key={t} type="button" aria-pressed={mobile===(i===1)} onClick={()=>setMobile(i===1)} className={`rounded-full border px-4 py-2 text-xs font-bold ${mobile===(i===1)?"bg-primary text-primary-foreground":"border-border"}`}>{t}</button>)}</div></div>
       <div className={`mx-auto mt-4 overflow-hidden rounded-2xl border border-border bg-background ${mobile?"max-w-[390px]":"w-full"}`}>
         <div className="flex justify-between px-4 py-3 text-xs text-muted-foreground"><span>● ● ●</span><span>PROJETO CONCEITUAL</span></div>
         <div style={{background:demo.cor,color:demo.tinta}}>
@@ -324,7 +325,7 @@ function Demos() {
           <div className="border-t border-current/20 p-5 text-xs">{demo.marca} · Demonstração fictícia</div>
         </div>
       </div>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-muted-foreground">Seu projeto terá identidade e conteúdo próprios.</p><a href="#diagnostico" className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">Quero um projeto personalizado ↗</a></div>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-muted-foreground">Seu projeto terá identidade e conteúdo próprios.</p><a href="#diagnostico" className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">Quero um projeto para meu negócio ↗</a></div>
     </div>
   </section>;
 }

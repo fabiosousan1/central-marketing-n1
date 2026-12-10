@@ -56,6 +56,7 @@ function Index() {
       <main id="conteudo">
         <Hero />
         <LandingDestaque />
+        <InstitucionalDestaque />
         <Demos />
         <Especialidades />
         <Beneficios />
@@ -204,6 +205,27 @@ function LandingDestaque() {
           ["02","Interesse","A página apresenta seu serviço e responde às principais dúvidas."],
           ["03","Contato","O visitante encontra um caminho claro para solicitar orçamento."]
         ].map(([n,t,d])=><div key={n} className="mt-6 flex gap-4 border-t border-border pt-6"><span className="font-display text-2xl font-black text-primary">{n}</span><div><h3 className="text-xl font-bold">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p></div></div>)}
+      </div>
+    </div>
+  </section>;
+}
+
+function InstitucionalDestaque() {
+  return <section aria-labelledby="institucional-title" className="bg-light px-5 py-20 text-light-foreground">
+    <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+      <div className="overflow-hidden rounded-2xl border border-light-foreground/15 bg-white shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 px-6 py-4 text-xs font-bold"><span>ESTÚDIO / EMPRESA</span><span>Sobre · Serviços · Contato</span></div>
+        <div className="bg-neutral-900 p-8 text-white sm:p-12"><p className="text-xs uppercase tracking-widest text-primary">Presença profissional</p><p className="mt-8 font-display text-4xl font-black">Uma marca. Uma história. Um endereço digital.</p><p className="mt-5 text-sm text-neutral-300">Conheça nossa empresa e nossas soluções.</p></div>
+        <div className="grid grid-cols-2 gap-4 p-6">{["Nossa história","Nossos serviços","Diferenciais","Fale conosco"].map(t=><div key={t} className="rounded-lg border border-black/10 p-4 text-sm font-semibold">{t}</div>)}</div>
+        <p className="px-6 pb-5 text-xs text-neutral-600">Exemplo conceitual de estrutura institucional.</p>
+      </div>
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-neutral-600">Sites institucionais</p>
+        <h2 id="institucional-title" className="mt-4 text-4xl font-black sm:text-5xl">Sua empresa precisa transmitir confiança antes mesmo do primeiro contato.</h2>
+        <p className="mt-5 text-lg text-neutral-700">Tenha um endereço digital próprio para apresentar sua história, seus serviços e seus diferenciais. Ajude quem pesquisa sua empresa a entender por que escolher você.</p>
+        <ul className="mt-6 space-y-3">{["Páginas sobre a empresa, serviços e contato","Identidade visual alinhada à sua marca","Design responsivo e estrutura técnica para SEO","Canais de atendimento e formulário de contato"].map(t=><li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-neutral-800" aria-hidden />{t}</li>)}</ul>
+        <p className="mt-7 text-sm text-neutral-700">Investimento de <strong>R$1.000 a R$2.000</strong>, conforme escopo.</p>
+        <a href="#diagnostico" className="mt-5 inline-flex items-center rounded-full bg-neutral-900 px-7 py-4 font-bold text-white">Quero meu site institucional <ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a>
       </div>
     </div>
   </section>;

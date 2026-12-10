@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { whatsappLink } from "@/lib/site-config";
 
-const TITLE = "Avora Digital — Sites que trazem clientes pelo Google";
+const TITLE = "Avora Digital — Sites profissionais e aplicativos sob medida";
 const DESC =
   "Landing pages a partir de R$600, sites institucionais de R$1.000 a R$2.000 e aplicativos simples. Peça seu diagnóstico gratuito.";
 
@@ -55,13 +55,15 @@ function Index() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <Demos />
+        <Especialidades />
         <Beneficios />
         <Ofertas />
-        <Demos />
         <Processo />
         <Faq />
         <Diagnostico />
       </main>
+      <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na Avora Digital.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><MessageCircle aria-hidden /></a>
       <footer className="border-t border-border px-5 py-10 text-center text-sm text-muted-foreground">
         <p className="font-display font-extrabold text-foreground">Avora <span className="text-primary">Digital</span></p>
         <p className="mt-2">Sites, landing pages e aplicativos para negócios locais.</p>
@@ -102,11 +104,10 @@ function Hero() {
             <Search className="h-3.5 w-3.5" aria-hidden /> Presença digital que vende
           </p>
           <h1 className="mt-5 text-4xl font-black leading-[1.05] sm:text-5xl lg:text-6xl">
-            Quando seu cliente pesquisa no Google, ele encontra <span className="text-primary">você</span> ou seu concorrente?
+            Seu negócio merece um site <span className="text-primary">à altura da sua qualidade.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Criamos landing pages, sites e aplicativos rápidos, bonitos no celular e preparados para o Google —
-            com um caminho direto para o cliente falar com você.
+            Criamos experiências digitais que apresentam seu trabalho com clareza, valorizam sua marca e facilitam o contato de novos clientes. Sites, landing pages e aplicativos feitos para o seu negócio.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#diagnostico" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-bold text-primary-foreground shadow-glow hover:opacity-90">
@@ -126,26 +127,19 @@ function Hero() {
 
 function DeviceMockup() {
   return (
-    <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-label="Ilustração conceitual de um site em computador e celular" role="img">
-      <div className="rounded-2xl border border-border bg-card p-2 shadow-glow">
-        <div className="flex gap-1.5 px-2 py-1.5"><span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/40" /><span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/40" /><span className="h-2.5 w-2.5 rounded-full bg-primary" /></div>
-        <div className="rounded-xl bg-light p-5 text-light-foreground">
-          <div className="flex items-center justify-between"><div className="h-3 w-20 rounded bg-light-foreground" /><div className="h-6 w-16 rounded-full bg-primary" /></div>
-          <div className="mt-6 h-5 w-3/4 rounded bg-light-foreground" />
-          <div className="mt-2 h-5 w-1/2 rounded bg-light-foreground" />
-          <div className="mt-4 h-2.5 w-full rounded bg-light-foreground/20" />
-          <div className="mt-1.5 h-2.5 w-5/6 rounded bg-light-foreground/20" />
-          <div className="mt-5 grid grid-cols-3 gap-2">{[0, 1, 2].map((i) => <div key={i} className="h-14 rounded-lg bg-light-foreground/10" />)}</div>
+    <div className="relative mx-auto w-full max-w-xl">
+      <div className="overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-glow">
+        <div className="flex items-center justify-between border-b border-border px-5 py-3 text-xs text-muted-foreground"><span>● ● ●</span><span>AVORA / DIGITAL STUDIO</span></div>
+        <div className="relative overflow-hidden bg-light p-8 text-light-foreground sm:p-12">
+          <div aria-hidden className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[40px] border-primary/30" />
+          <p className="relative text-xs font-bold tracking-widest">DESIGN. TECNOLOGIA. PRESENÇA.</p>
+          <p className="relative mt-12 max-w-sm font-display text-4xl font-black leading-none sm:text-5xl">O futuro do seu negócio começa aqui.</p>
+          <p className="relative mt-5 max-w-xs text-sm">Uma experiência digital criada para conectar pessoas e marcas.</p>
+          <a href="#demos" className="relative mt-8 inline-flex rounded-full bg-light-foreground px-5 py-3 text-sm font-bold text-light">Explore os projetos ↗</a>
         </div>
+        <div className="grid grid-cols-3 divide-x divide-border text-center text-xs font-semibold"><span className="p-4">DESIGN</span><span className="p-4">WEB</span><span className="p-4">APPS</span></div>
       </div>
-      <div className="absolute -bottom-8 -left-2 w-28 rounded-[1.4rem] border-4 border-card bg-light p-2 shadow-glow sm:w-32">
-        <div className="mx-auto h-1 w-8 rounded bg-light-foreground/30" />
-        <div className="mt-3 h-3 w-3/4 rounded bg-light-foreground" />
-        <div className="mt-1.5 h-3 w-1/2 rounded bg-light-foreground" />
-        <div className="mt-3 h-10 rounded-md bg-light-foreground/10" />
-        <div className="mt-3 h-5 rounded-full bg-primary" />
-      </div>
-      <p className="mt-12 text-center text-xs text-muted-foreground">Ilustração conceitual</p>
+      <p className="mt-4 text-xs text-muted-foreground">Estudo visual Avora Digital</p>
     </div>
   );
 }
@@ -192,7 +186,7 @@ function Beneficios() {
 }
 
 const ofertas = [
-  { icon: LayoutTemplate, nome: "Landing page", preco: "a partir de R$600", desc: "Uma página focada em uma oferta, ideal para campanhas e para o link da bio.", itens: ["Página única de alta conversão", "Botão de WhatsApp", "Pronta para Google e celular"], destaque: true },
+  { icon: LayoutTemplate, nome: "Landing page", preco: "a partir de R$600", desc: "Uma página focada em uma oferta, ideal para campanhas e para o link da bio.", itens: ["Página única focada em conversão", "Botão de WhatsApp", "Pronta para Google e celular"], destaque: true },
   { icon: Building2, nome: "Site institucional", preco: "R$1.000 a R$2.000", desc: "Site completo com páginas de serviços, sobre e contato para fortalecer sua marca.", itens: ["Várias páginas", "Estrutura para o Google", "Formulário de contato"], destaque: false },
   { icon: AppWindow, nome: "Aplicativo simples", preco: "a partir de R$500", desc: "Ferramentas sob medida, como agendamentos ou catálogos. Escopo sob avaliação.", itens: ["Funciona no navegador e celular", "Escopo definido com você", "Valor final após avaliação"], destaque: false },
 ];
@@ -228,40 +222,48 @@ function Ofertas() {
 }
 
 const demos = [
-  { seg: "Clínica / saúde", titulo: "Agende sua avaliação", cor: "bg-primary" },
-  { seg: "Restaurante", titulo: "Cardápio e pedidos", cor: "bg-light-foreground" },
-  { seg: "Serviços locais", titulo: "Orçamento em minutos", cor: "bg-primary" },
+  { seg: "Estética e saúde", marca: "Maison Studio", titulo: "Cuidado que revela sua melhor versão.", texto: "Conheça tratamentos e encontre o atendimento ideal para você.", servicos: ["Avaliação personalizada", "Cuidados faciais", "Bem-estar"], cor: "#e8d6c5", tinta: "#342a26" },
+  { seg: "Advocacia", marca: "Almeida Legal", titulo: "Clareza para decisões importantes.", texto: "Conheça as áreas de atuação e solicite atendimento jurídico.", servicos: ["Direito civil", "Direito empresarial", "Consultoria"], cor: "#233343", tinta: "#ffffff" },
+  { seg: "Imobiliário", marca: "Horizonte", titulo: "Encontre um lugar para sua próxima história.", texto: "Explore opções de imóveis e organize sua busca.", servicos: ["Apartamentos", "Casas", "Imóveis comerciais"], cor: "#dce4d5", tinta: "#263b32" },
+  { seg: "Aplicativos", marca: "Agenda Studio", titulo: "Sua agenda, mais simples.", texto: "Experimente uma interface de agendamento pelo celular.", servicos: ["Segunda · 09:00", "Terça · 14:00", "Quarta · 16:00"], cor: "#e3ddf4", tinta: "#32284a" },
 ];
 
 function Demos() {
+  const [active, setActive] = useState(0);
+  const [selected, setSelected] = useState("");
+  const demo = demos[active];
   return (
-    <section id="demos" aria-labelledby="d-t" className="scroll-mt-20 border-y border-border bg-card px-5 py-20">
+    <section id="demos" className="scroll-mt-20 border-y border-border bg-card px-5 py-20">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Demonstrações</p>
-          <h2 id="d-t" className="mt-3 text-3xl font-black sm:text-4xl">Como seu projeto pode ficar</h2>
-          <p className="mt-4 text-muted-foreground">Exemplos conceituais criados para ilustrar estilos. Não são clientes reais.</p>
+        <SectionTitle kicker="Estúdio de projetos" title="Veja o que podemos criar para você" sub="Explore quatro conceitos interativos. São demonstrações fictícias, não trabalhos de clientes." />
+        <div className="mt-10 flex flex-wrap justify-center gap-2" aria-label="Escolher demonstração">
+          {demos.map((item,i) => <button key={item.seg} type="button" aria-pressed={active===i} onClick={()=>{setActive(i);setSelected("");}} className={`rounded-full border px-5 py-3 text-sm font-semibold ${active===i?"bg-primary text-primary-foreground":"border-border hover:bg-muted"}`}>{item.seg}</button>)}
         </div>
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
-          {demos.map((d) => (
-            <li key={d.seg} className="rounded-2xl border border-border bg-background p-4">
-              <div className="rounded-xl bg-light p-4 text-light-foreground" role="img" aria-label={`Ilustração conceitual de site para ${d.seg}`}>
-                <div className={`h-24 rounded-lg ${d.cor}`} />
-                <p className="mt-3 font-display text-base font-extrabold">{d.titulo}</p>
-                <div className="mt-2 h-2 w-4/5 rounded bg-light-foreground/20" />
-                <div className="mt-1.5 h-2 w-3/5 rounded bg-light-foreground/20" />
-                <div className="mt-4 h-7 w-28 rounded-full bg-primary" />
-              </div>
-              <div className="mt-4 flex items-center justify-between gap-2">
-                <p className="font-semibold">{d.seg}</p>
-                <span className="shrink-0 rounded-full border border-primary px-2.5 py-0.5 text-xs font-semibold text-primary">Conceitual</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8 overflow-hidden rounded-3xl border border-border bg-background">
+          <div className="flex items-center justify-between px-5 py-3 text-xs text-muted-foreground"><span>● ● ●</span><span>DEMONSTRAÇÃO / {demo.seg}</span></div>
+          <div style={{background:demo.cor,color:demo.tinta}} className="p-8 sm:p-16">
+            <p className="text-sm font-bold uppercase tracking-widest">{demo.marca}</p>
+            <h3 className="mt-10 max-w-2xl text-4xl font-black sm:text-6xl">{demo.titulo}</h3>
+            <p className="mt-5 max-w-md">{demo.texto}</p>
+            <div className="mt-8 flex flex-wrap gap-3">{demo.servicos.map(item=><button type="button" key={item} aria-pressed={selected===item} onClick={()=>setSelected(item)} className="rounded-xl border border-current px-4 py-3 text-sm font-semibold">{item}</button>)}</div>
+            <p aria-live="polite" className="mt-4 text-sm">{selected ? "Selecionado: "+selected+" (simulação)" : "Selecione uma opção para experimentar."}</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 p-6"><span className="text-sm text-muted-foreground">Conceito interativo · {demo.seg}</span><a href="#diagnostico" className="rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground">Quero um projeto assim ↗</a></div>
+        </div>
       </div>
     </section>
   );
+}
+
+function Especialidades() {
+  return <section className="px-5 py-20"><div className="mx-auto max-w-6xl"><SectionTitle kicker="Soluções por segmento" title="Cada negócio tem uma história diferente" sub="Adaptamos a experiência digital ao seu público e ao seu serviço."/><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[
+    ["Clínicas e estética","Apresente tratamentos e facilite pedidos de avaliação."],
+    ["Advogados","Explique suas áreas de atuação com clareza e sobriedade."],
+    ["Corretores","Organize imóveis e facilite o contato de interessados."],
+    ["Personal trainers","Apresente planos, especialidades e horários."],
+    ["Comércio e serviços","Mostre produtos, serviços e canais de atendimento."],
+    ["Empreendedores","Transforme uma ideia em uma ferramenta digital."]
+  ].map(([title,desc])=><article key={title} className="rounded-2xl border border-border p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{desc}</p><a href="#diagnostico" className="mt-5 inline-block text-sm font-semibold text-primary">Conversar sobre meu projeto ↗</a></article>)}</div></div></section>;
 }
 
 const passos = [
@@ -361,7 +363,7 @@ function Diagnostico() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Diagnóstico gratuito</p>
           <h2 id="g-t" className="mt-3 text-3xl font-black sm:text-4xl">Descubra o que falta para o cliente te encontrar</h2>
-          <p className="mt-4 text-muted-foreground">Preencha os dados e continue a conversa pelo WhatsApp. Sem compromisso.</p>
+          <p className="mt-4 text-muted-foreground">Conte o que você precisa. Vamos conversar pelo WhatsApp e definir a melhor solução para seu negócio.</p>
         </div>
         <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-border bg-card p-6">
           {(["segmento", "nome", "contato"] as const).map((k) => {

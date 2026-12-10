@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { whatsappLink } from "@/lib/site-config";
 
-const TITLE = "Central de Marketing N1 — Sites que trazem clientes pelo Google";
+const TITLE = "Avora Digital — Sites que trazem clientes pelo Google";
 const DESC =
   "Landing pages a partir de R$600, sites institucionais de R$1.000 a R$2.000 e aplicativos simples. Peça seu diagnóstico gratuito.";
 
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
-          name: "Central de Marketing N1",
+          name: "Avora Digital",
           description: DESC,
           areaServed: "BR",
           makesOffer: [
@@ -63,9 +63,9 @@ function Index() {
         <Diagnostico />
       </main>
       <footer className="border-t border-border px-5 py-10 text-center text-sm text-muted-foreground">
-        <p className="font-display font-extrabold text-foreground">Central de Marketing <span className="text-primary">N1</span></p>
+        <p className="font-display font-extrabold text-foreground">Avora <span className="text-primary">Digital</span></p>
         <p className="mt-2">Sites, landing pages e aplicativos para negócios locais.</p>
-        <p className="mt-4">© {new Date().getFullYear()} Central de Marketing N1</p>
+        <p className="mt-4">© {new Date().getFullYear()} Avora Digital</p>
       </footer>
     </div>
   );
@@ -76,7 +76,7 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <a href="#conteudo" className="font-display text-lg font-black tracking-tight">
-          Central de Marketing <span className="text-primary">N1</span>
+          Avora <span className="text-primary">Digital</span>
         </a>
         <nav aria-label="Principal" className="hidden gap-6 text-sm text-muted-foreground md:flex">
           <a href="#ofertas" className="hover:text-foreground">Ofertas</a>

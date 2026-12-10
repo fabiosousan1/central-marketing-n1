@@ -1,0 +1,38 @@
+name: Avora Visual Preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: npx --yes playwright@1.56.1 install --with-deps chromium
+      - name: Start local preview
+        run: |
+          bun run dev --host 127.0.0.1 --port 4173 > /tmp/avora.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/avora.log
+          exit 1
+      - name: Capture desktop and mobile
+        run: |
+          mkdir -p previews
+          npx --yes playwright@1.56.1 screenshot --browser chromium --viewport-size "1440,900" --wait-for-timeout 1500 --full-page http://127.0.0.1:4173/ previews/desktop.png
+          npx --yes playwright@1.56.1 screenshot --browser chromium --device "iPhone 13" --wait-for-timeout 1500 --full-page http://127.0.0.1:4173/ previews/mobile.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avora-visual-preview
+          path: previews/
+          retention-days: 7

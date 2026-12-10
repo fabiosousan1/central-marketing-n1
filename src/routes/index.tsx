@@ -104,7 +104,7 @@ function Hero() {
             <Search className="h-3.5 w-3.5" aria-hidden /> Presença digital que vende
           </p>
           <h1 className="mt-5 text-4xl font-black leading-[1.05] sm:text-5xl lg:text-6xl">
-            Seu negócio merece um site <span className="text-primary">à altura da sua qualidade.</span>
+            Quando seu cliente pesquisa no Google, ele encontra <span className="text-primary">você</span> ou seu concorrente?
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
             Criamos landing pages para transformar interesse em pedidos de orçamento, sites institucionais para valorizar sua marca e aplicativos para simplificar a rotina de empreendedores.

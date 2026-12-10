@@ -57,6 +57,7 @@ function Index() {
         <Hero />
         <LandingDestaque />
         <InstitucionalDestaque />
+        <AppsDestaque />
         <Demos />
         <Especialidades />
         <Beneficios />
@@ -226,6 +227,30 @@ function InstitucionalDestaque() {
         <ul className="mt-6 space-y-3">{["Páginas sobre a empresa, serviços e contato","Identidade visual alinhada à sua marca","Design responsivo e estrutura técnica para SEO","Canais de atendimento e formulário de contato"].map(t=><li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-neutral-800" aria-hidden />{t}</li>)}</ul>
         <p className="mt-7 text-sm text-neutral-700">Investimento de <strong>R$1.000 a R$2.000</strong>, conforme escopo.</p>
         <a href="#diagnostico" className="mt-5 inline-flex items-center rounded-full bg-neutral-900 px-7 py-4 font-bold text-white">Quero meu site institucional <ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a>
+      </div>
+    </div>
+  </section>;
+}
+
+function AppsDestaque() {
+  const [slot,setSlot] = useState("");
+  return <section aria-labelledby="apps-title" className="px-5 py-20">
+    <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-primary">Apps para empreendedores</p>
+        <h2 id="apps-title" className="mt-4 text-4xl font-black sm:text-5xl">Menos tarefas repetitivas. Mais tempo para seu negócio.</h2>
+        <p className="mt-5 text-lg text-muted-foreground">Criamos ferramentas digitais sob medida para organizar agendamentos, apresentar serviços e simplificar processos do dia a dia.</p>
+        <ul className="mt-6 space-y-3">{["Agendas e solicitações de atendimento","Catálogos digitais de serviços","Formulários e organização de informações","Interfaces adaptadas ao celular"].map(t=><li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-primary" aria-hidden />{t}</li>)}</ul>
+        <p className="mt-7 text-sm text-muted-foreground">Projetos simples a partir de <strong className="text-foreground">R$500</strong>. Integrações e funcionalidades avançadas sob orçamento.</p>
+        <a href="#diagnostico" className="mt-5 inline-flex items-center rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground">Quero meu aplicativo <ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a>
+      </div>
+      <div className="mx-auto w-full max-w-sm rounded-[2rem] border border-primary/30 bg-card p-6 shadow-glow">
+        <p className="text-xs uppercase tracking-widest text-primary">Demonstração interativa</p>
+        <h3 className="mt-4 text-2xl font-black">Minha agenda</h3>
+        <p className="mt-2 text-sm text-muted-foreground">Experimente selecionar um horário fictício.</p>
+        <div className="mt-6 grid gap-3">{["Segunda · 09:00","Terça · 14:00","Quarta · 16:00"].map(t=><button key={t} type="button" aria-pressed={slot===t} onClick={()=>setSlot(t)} className={`rounded-xl border p-4 text-left font-semibold ${slot===t?"border-primary bg-primary text-primary-foreground":"border-border"}`}>{t}</button>)}</div>
+        <p aria-live="polite" className="mt-5 text-sm text-muted-foreground">{slot?"Horário selecionado: "+slot+" (simulação).":"Nenhum horário selecionado."}</p>
+        <p className="mt-4 text-xs text-muted-foreground">Exemplo conceitual. Nenhum agendamento real é realizado.</p>
       </div>
     </div>
   </section>;

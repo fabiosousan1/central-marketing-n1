@@ -300,30 +300,33 @@ const demos = [
 ];
 
 function Demos() {
-  const [active, setActive] = useState(0);
-  const [selected, setSelected] = useState("");
-  const demo = demos[active];
-  return (
-    <section id="demos" className="scroll-mt-20 border-y border-border bg-card px-5 py-20">
-      <div className="mx-auto max-w-6xl">
-        <SectionTitle kicker="Estúdio de projetos" title="Veja o que podemos criar para você" sub="Explore quatro conceitos interativos. São demonstrações fictícias, não trabalhos de clientes." />
-        <div className="mt-10 flex flex-wrap justify-center gap-2" aria-label="Escolher demonstração">
-          {demos.map((item,i) => <button key={item.seg} type="button" aria-pressed={active===i} onClick={()=>{setActive(i);setSelected("");}} className={`rounded-full border px-5 py-3 text-sm font-semibold ${active===i?"bg-primary text-primary-foreground":"border-border hover:bg-muted"}`}>{item.seg}</button>)}
-        </div>
-        <div className="mt-8 overflow-hidden rounded-3xl border border-border bg-background">
-          <div className="flex items-center justify-between px-5 py-3 text-xs text-muted-foreground"><span>● ● ●</span><span>DEMONSTRAÇÃO / {demo.seg}</span></div>
-          <div style={{background:demo.cor,color:demo.tinta}} className="p-8 sm:p-16">
-            <p className="text-sm font-bold uppercase tracking-widest">{demo.marca}</p>
-            <h3 className="mt-10 max-w-2xl text-4xl font-black sm:text-6xl">{demo.titulo}</h3>
-            <p className="mt-5 max-w-md">{demo.texto}</p>
-            <div className="mt-8 flex flex-wrap gap-3">{demo.servicos.map(item=><button type="button" key={item} aria-pressed={selected===item} onClick={()=>setSelected(item)} className="rounded-xl border border-current px-4 py-3 text-sm font-semibold">{item}</button>)}</div>
-            <p aria-live="polite" className="mt-4 text-sm">{selected ? "Selecionado: "+selected+" (simulação)" : "Selecione uma opção para experimentar."}</p>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-4 p-6"><span className="text-sm text-muted-foreground">Conceito interativo · {demo.seg}</span><a href="#diagnostico" className="rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground">Quero um projeto assim ↗</a></div>
+  const [active,setActive]=useState(0);
+  const [selected,setSelected]=useState("");
+  const [mobile,setMobile]=useState(false);
+  const [page,setPage]=useState("Início");
+  const demo=demos[active];
+  const descriptions=[
+    ["Uma experiência de cuidado individual, com apresentação dos tratamentos e convite para avaliação.","Conheça os cuidados disponíveis e escolha o que deseja conhecer melhor."],
+    ["Uma apresentação sóbria das áreas de atuação, com informações claras e acesso ao atendimento.","Conheça as áreas de atuação deste escritório fictício."],
+    ["Uma vitrine de imóveis organizada por categoria, com navegação simples.","Escolha uma categoria para simular uma busca de imóveis."],
+    ["Uma interface para organizar horários e solicitações de atendimento.","Selecione um horário fictício para experimentar o fluxo."]
+  ];
+  return <section id="demos" className="scroll-mt-20 border-y border-border bg-card px-5 py-20">
+    <div className="mx-auto max-w-6xl">
+      <SectionTitle kicker="Estúdio de projetos" title="Imagine seu negócio com uma presença digital assim" sub="Explore quatro projetos conceituais, com navegação e interações demonstrativas. Não representam clientes reais."/>
+      <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">{demos.map((item,i)=><button key={item.seg} type="button" aria-pressed={active===i} onClick={()=>{setActive(i);setSelected("");setPage("Início");}} className={`rounded-xl border p-4 text-left ${active===i?"border-primary bg-background":"border-border"}`}><span className="block text-xs text-muted-foreground">PROJETO 0{i+1}</span><span className="mt-2 block font-bold">{item.seg}</span><span className="mt-1 block text-xs text-muted-foreground">{i===0?"Landing page":i===3?"Aplicativo web":"Site institucional"}</span></button>)}</div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-muted-foreground">Prévia interativa · {demo.marca}</p><div className="flex gap-2">{["Computador","Celular"].map((t,i)=><button key={t} type="button" aria-pressed={mobile===(i===1)} onClick={()=>setMobile(i===1)} className={`rounded-full border px-4 py-2 text-xs font-bold ${mobile===(i===1)?"bg-primary text-primary-foreground":"border-border"}`}>{t}</button>)}</div></div>
+      <div className={`mx-auto mt-4 overflow-hidden rounded-2xl border border-border bg-background ${mobile?"max-w-[390px]":"w-full"}`}>
+        <div className="flex justify-between px-4 py-3 text-xs text-muted-foreground"><span>● ● ●</span><span>PROJETO CONCEITUAL</span></div>
+        <div style={{background:demo.cor,color:demo.tinta}}>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-current/20 p-5"><span className="font-display text-xl font-black">{demo.marca}</span><nav aria-label="Navegação da demonstração" className="flex flex-wrap gap-3">{["Início","Sobre","Serviços","Contato"].map(t=><button type="button" key={t} aria-pressed={page===t} onClick={()=>{setPage(t);setSelected("");}} className={`text-xs font-semibold ${page===t?"underline underline-offset-4":""}`}>{t}</button>)}</nav></div>
+          {page==="Início"?<div className={`relative overflow-hidden p-7 ${mobile?"":"sm:p-14"}`}><div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border-[35px] border-current opacity-10"/><p className="relative text-xs font-bold uppercase tracking-widest">{demo.seg}</p><h3 className={`relative mt-8 max-w-xl font-black ${mobile?"text-3xl":"text-4xl sm:text-6xl"}`}>{demo.titulo}</h3><p className="relative mt-5 max-w-md">{demo.texto}</p><button type="button" onClick={()=>setPage("Serviços")} className="relative mt-7 rounded-full border border-current px-5 py-3 text-sm font-bold">Conheça as opções ↗</button></div>:<div className="p-7 sm:p-10"><h3 className="text-3xl font-black">{page}</h3><p className="mt-4">{page==="Sobre"?descriptions[active][0]:page==="Serviços"?descriptions[active][1]:"Este é um projeto fictício. Nenhum contato real será enviado."}</p>{page==="Serviços"&&<div className="mt-6 grid gap-3">{demo.servicos.map(t=><button key={t} type="button" aria-pressed={selected===t} onClick={()=>setSelected(t)} className="rounded-xl border border-current p-4 text-left font-semibold">{t}</button>)}<p aria-live="polite" className="text-sm">{selected?"Selecionado: "+selected+" (simulação)":"Escolha uma opção."}</p></div>}{page==="Contato"&&<button type="button" onClick={()=>setSelected("Solicitação simulada")} className="mt-5 rounded-full border border-current px-5 py-3 font-bold">Simular solicitação</button>}{page==="Contato"&&<p aria-live="polite" className="mt-3 text-sm">{selected}</p>}</div>}
+          <div className="border-t border-current/20 p-5 text-xs">{demo.marca} · Demonstração fictícia</div>
         </div>
       </div>
-    </section>
-  );
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-muted-foreground">Seu projeto terá identidade e conteúdo próprios.</p><a href="#diagnostico" className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">Quero um projeto personalizado ↗</a></div>
+    </div>
+  </section>;
 }
 
 function Especialidades() {

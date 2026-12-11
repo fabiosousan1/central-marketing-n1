@@ -252,9 +252,9 @@ function AppsDestaque() {
 }
 
 const ofertas = [
-  { icon: LayoutTemplate, nome: "Landing pages", preco: "a partir de R$600", desc: "Nossa especialidade: uma página dedicada a apresentar sua oferta e facilitar pedidos de orçamento vindos de anúncios, redes sociais ou buscas.", itens: ["Página única focada em conversão", "Botão de WhatsApp", "Estrutura para SEO e design responsivo"], destaque: true },
-  { icon: Building2, nome: "Sites institucionais", preco: "R$1.000 a R$2.000", desc: "Site completo com páginas de serviços, sobre e contato para fortalecer sua marca.", itens: ["Várias páginas", "Estrutura para o Google", "Formulário de contato"], destaque: false },
-  { icon: AppWindow, nome: "Apps para empreendedores", preco: "a partir de R$500", desc: "Ferramentas sob medida, como agendamentos ou catálogos. Escopo sob avaliação.", itens: ["Funciona no navegador e celular", "Escopo definido com você", "Valor final após avaliação"], destaque: false },
+  { icon: LayoutTemplate, nome: "Landing pages", preco: "a partir de R$600", prazo: "3 a 5 dias úteis", desc: "Nossa especialidade: uma página dedicada a apresentar sua oferta e facilitar pedidos de orçamento vindos de anúncios, redes sociais ou buscas.", itens: ["Página única focada em conversão", "Botão de WhatsApp", "Estrutura para SEO e design responsivo"], destaque: true },
+  { icon: Building2, nome: "Sites institucionais", preco: "R$1.000 a R$2.000", prazo: "7 a 10 dias úteis", desc: "Site completo com páginas de serviços, sobre e contato para fortalecer sua marca.", itens: ["Várias páginas", "Estrutura para o Google", "Formulário de contato"], destaque: false },
+  { icon: AppWindow, nome: "Apps para empreendedores", preco: "a partir de R$500", prazo: "10 a 20 dias úteis", desc: "Ferramentas sob medida, como agendamentos ou catálogos. Escopo sob avaliação.", itens: ["Funciona no navegador e celular", "Escopo definido com você", "Valor final após avaliação"], destaque: false },
 ];
 
 function Ofertas() {
@@ -267,11 +267,12 @@ function Ofertas() {
           <p className="mt-4 text-muted-foreground">Valores de referência. O orçamento final depende do seu projeto.</p>
         </div>
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
-          {ofertas.map(({ icon: Icon, nome, preco, desc, itens, destaque }) => (
+          {ofertas.map(({ icon: Icon, nome, preco, prazo, desc, itens, destaque }) => (
             <article key={nome} className={`flex flex-col rounded-2xl border p-7 ${destaque ? "border-primary bg-card shadow-glow" : "border-border bg-card"}`}>
               <Icon className="h-7 w-7 text-primary" aria-hidden />
               <h3 className="mt-4 text-xl font-extrabold">{nome}</h3>
               <p className="mt-2 font-display text-3xl font-black text-primary">{preco}</p>
+              <p className="mt-1 text-sm font-semibold">Entrega em {prazo}</p>
               <p className="mt-3 text-sm text-muted-foreground">{desc}</p>
               <ul className="mt-5 space-y-2 text-sm">
                 {itens.map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{i}</li>)}
@@ -389,7 +390,7 @@ const faqs = [
   { q: "Por que o aplicativo tem escopo sob avaliação?", a: "Cada aplicativo tem funções diferentes. Avaliamos o que você precisa para definir o valor final, a partir de R$500." },
   { q: "Vou conseguir aparecer no Google?", a: "Entregamos o site com a base técnica que o Google valoriza. A posição nas buscas depende também de concorrência e conteúdo, por isso não prometemos posições." },
   { q: "Quais são os valores?", a: "Landing pages a partir de R$600, sites institucionais de R$1.000 a R$2.000 e aplicativos a partir de R$500. Esses são valores de referência: o orçamento final é enviado por escrito, após o diagnóstico." },
-  { q: "Qual é o prazo de entrega?", a: "O prazo depende do escopo de cada projeto e é definido na proposta por escrito, após o diagnóstico. Não trabalhamos com prazo fixo antes de conhecer o projeto." },
+  { q: "Qual é o prazo de entrega?", a: "Landing pages em 3 a 5 dias úteis, sites institucionais em 7 a 10 dias úteis e aplicativos em 10 a 20 dias úteis, conforme o escopo. Os prazos contam a partir da aprovação do diagnóstico e do conteúdo." },
   { q: "A manutenção está inclusa?", a: "A manutenção é combinada na proposta, conforme o que o seu projeto precisa. Depois do diagnóstico, explicamos as opções e os custos antes de você fechar." },
   { q: "O site é personalizado para o meu negócio?", a: "Sim. Cada projeto é desenvolvido de forma personalizada, com design e conteúdo alinhados à identidade do seu negócio." },
   { q: "Como funciona um aplicativo da Avora?", a: "Os aplicativos são ferramentas sob medida para o seu negócio, como agendamento, catálogo de serviços, gestão de clientes e organização de tarefas. O escopo e o valor final são definidos após a avaliação do que você precisa, a partir de R$500." },

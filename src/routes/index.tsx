@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { whatsappLink } from "@/lib/site-config";
 
-const TITLE = "Avora Digital — Landing pages, sites institucionais e apps para empreendedores";
+const TITLE = "AVORA — Landing pages, sites institucionais e apps para empreendedores";
 const DESC =
   "Landing pages a partir de R$600, sites institucionais de R$1.000 a R$2.000 e aplicativos simples. Peça seu diagnóstico gratuito.";
 
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
-          name: "Avora Digital",
+          name: "AVORA",
           description: DESC,
           areaServed: "BR",
           makesOffer: [
@@ -62,16 +62,18 @@ function Index() {
         <Demos />
         <Especialidades />
         <Diferenciais />
+        <Fundador />
         <Ofertas />
+        <Comparativo />
         <Processo />
         <Faq />
         <Diagnostico />
       </main>
-      <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na Avora Digital.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><MessageCircle aria-hidden /></a>
+      <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na AVORA.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><MessageCircle aria-hidden /></a>
       <footer className="border-t border-border px-5 py-10 text-center text-sm text-muted-foreground">
-        <p className="font-display font-extrabold text-foreground">Avora <span className="text-primary">Digital</span></p>
+        <p className="font-display font-extrabold text-foreground">AVORA</p>
         <p className="mt-2">Landing pages, sites institucionais e apps para empreendedores.</p>
-        <p className="mt-4">© {new Date().getFullYear()} Avora Digital</p>
+        <p className="mt-4">© {new Date().getFullYear()} AVORA</p>
       </footer>
     </div>
   );
@@ -82,7 +84,7 @@ function Header() {
   const links=[["#ofertas","Serviços e preços"],["#demos","Portfólio"],["#processo","Como funciona"],["#faq","Dúvidas"]];
   return <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
     <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
-      <a href="#conteudo" onClick={()=>setOpen(false)} className="font-display text-lg font-black tracking-tight">Avora <span className="text-primary">Digital</span></a>
+      <a href="#conteudo" onClick={()=>setOpen(false)} className="font-display text-lg font-black tracking-tight">AVORA</a>
       <nav aria-label="Principal" className="hidden gap-6 text-sm text-muted-foreground md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:text-foreground">{label}</a>)}</nav>
       <div className="flex shrink-0 items-center gap-2"><a href="#diagnostico" onClick={()=>setOpen(false)} className="rounded-full bg-primary px-3 py-3 text-xs font-bold text-primary-foreground sm:text-sm">Orçamento</a><button type="button" aria-expanded={open} aria-controls="mobile-nav" aria-label={open?"Fechar menu":"Abrir menu"} onClick={()=>setOpen(!open)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-border md:hidden">{open?<span aria-hidden className="text-2xl">×</span>:<span aria-hidden className="text-xl">☰</span>}</button></div>
     </div>
@@ -125,7 +127,7 @@ function DeviceMockup() {
   return (
     <div className="relative mx-auto w-full max-w-xl">
       <div className="overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-glow">
-        <div className="flex items-center justify-between border-b border-border px-5 py-3 text-xs text-muted-foreground"><span>● ● ●</span><span>AVORA / DIGITAL STUDIO</span></div>
+        <div className="flex items-center justify-between border-b border-border px-5 py-3 text-xs text-muted-foreground"><span>● ● ●</span><span>AVORA</span></div>
         <div className="relative overflow-hidden bg-light p-8 text-light-foreground sm:p-12">
           <div aria-hidden className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[40px] border-primary/30" />
           <p className="relative text-xs font-bold tracking-widest">DESIGN. TECNOLOGIA. PRESENÇA.</p>
@@ -135,7 +137,7 @@ function DeviceMockup() {
         </div>
         <div className="grid grid-cols-3 divide-x divide-border text-center text-xs font-semibold"><span className="p-4">DESIGN</span><span className="p-4">WEB</span><span className="p-4">APPS</span></div>
       </div>
-      <p className="mt-4 text-xs text-muted-foreground">Estudo visual Avora Digital</p>
+      <p className="mt-4 text-xs text-muted-foreground">Estudo visual AVORA</p>
     </div>
   );
 }
@@ -251,6 +253,24 @@ function AppsDestaque() {
   </section>;
 }
 
+function Fundador() {
+  return (
+    <section id="fundador" aria-labelledby="fundador-t" className="scroll-mt-20 px-5 py-20">
+      <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[auto_1fr]">
+        <img src="./fundador.jpg" alt="Fábio Sousa, fundador da AVORA" width="402" height="600" loading="lazy" className="aspect-[2/3] w-56 rounded-2xl border-2 border-primary object-cover sm:w-64" />
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Quem está por trás</p>
+          <h2 id="fundador-t" className="mt-3 text-3xl font-black sm:text-4xl">Quem faz o seu projeto</h2>
+          <p className="mt-4 text-muted-foreground">Fábio Sousa, fundador da AVORA. Você fala direto com quem desenvolve o seu site ou aplicativo, sem intermediários. Do diagnóstico à entrega, o atendimento é com o fundador.</p>
+          <a href="#diagnostico" className="mt-6 inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground">
+            {CTA}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const ofertas = [
   { icon: LayoutTemplate, nome: "Landing pages", preco: "a partir de R$600", prazo: "3 a 5 dias úteis", desc: "Nossa especialidade: uma página dedicada a apresentar sua oferta e facilitar pedidos de orçamento vindos de anúncios, redes sociais ou buscas.", itens: ["Página única focada em conversão", "Botão de WhatsApp", "Estrutura para SEO e design responsivo"], destaque: true },
   { icon: Building2, nome: "Sites institucionais", preco: "R$1.000 a R$2.000", prazo: "7 a 10 dias úteis", desc: "Site completo com páginas de serviços, sobre e contato para fortalecer sua marca.", itens: ["Várias páginas", "Estrutura para o Google", "Formulário de contato"], destaque: false },
@@ -360,6 +380,52 @@ const passos = [
   { t: "Publicação e entrega", d: "Publicamos no seu domínio e configuramos o contato pelo WhatsApp." },
 ];
 
+const comparativoLinhas = [
+  { item: "Desenvolvimento personalizado", avora: "Sim", freelancer: "Em parte", agencia: "Sim", construtor: "Não" },
+  { item: "Prazo definido antes de fechar", avora: "Sim", freelancer: "Em parte", agencia: "Sim", construtor: "Não" },
+  { item: "Atendimento direto com quem desenvolve", avora: "Sim", freelancer: "Sim", agencia: "Não", construtor: "Não" },
+  { item: "Preço de entrada", avora: "A partir de R$ 600", freelancer: "Varia", agencia: "Geralmente maior", construtor: "Mensalidade" },
+  { item: "Você precisa montar sozinho", avora: "Não", freelancer: "Não", agencia: "Não", construtor: "Sim" },
+];
+
+function Comparativo() {
+  return (
+    <section id="comparativo" aria-labelledby="c-t" className="scroll-mt-20 px-5 py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Comparativo</p>
+          <h2 id="c-t" className="mt-3 text-3xl font-black sm:text-4xl">Compare antes de decidir</h2>
+          <p className="mt-4 text-muted-foreground">Preço, prazo e acompanhamento, lado a lado.</p>
+        </div>
+        <div className="mt-10 overflow-x-auto rounded-2xl border border-border">
+          <table className="w-full min-w-[640px] border-collapse bg-card text-sm">
+            <thead>
+              <tr className="border-b border-border text-left">
+                <th className="p-4 font-semibold"></th>
+                <th className="p-4 font-extrabold text-primary">AVORA</th>
+                <th className="p-4 font-semibold">Freelancer</th>
+                <th className="p-4 font-semibold">Agência</th>
+                <th className="p-4 font-semibold">Construtor pronto</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparativoLinhas.map((l) => (
+                <tr key={l.item} className="border-b border-border last:border-0">
+                  <td className="p-4 font-semibold">{l.item}</td>
+                  <td className="p-4 font-bold text-primary">{l.avora}</td>
+                  <td className="p-4 text-muted-foreground">{l.freelancer}</td>
+                  <td className="p-4 text-muted-foreground">{l.agencia}</td>
+                  <td className="p-4 text-muted-foreground">{l.construtor}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Processo() {
   return (
     <section id="processo" aria-labelledby="p-t" className="scroll-mt-20 px-5 py-20">
@@ -457,7 +523,7 @@ function Diagnostico() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Diagnóstico gratuito</p>
           <h2 id="g-t" className="mt-3 text-3xl font-black sm:text-4xl">Pare de perder tempo e dinheiro por falta de um site profissional.</h2>
-          <p className="mt-4 text-muted-foreground">Entre em contato com a Avora Digital e descubra como uma presença digital profissional pode ajudar sua empresa a conquistar novas oportunidades.</p>
+          <p className="mt-4 text-muted-foreground">Entre em contato com a AVORA e descubra como uma presença digital profissional pode ajudar sua empresa a conquistar novas oportunidades. Atendemos São José dos Campos e todo o Brasil.</p>
         </div>
         <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-border bg-card p-6">
           {(["segmento", "nome", "contato"] as const).map((k) => {

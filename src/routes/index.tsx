@@ -112,6 +112,7 @@ function Index() {
         <Reveal><Comparativo /></Reveal>
         <Reveal><Processo /></Reveal>
         <Reveal><Faq /></Reveal>
+        <Reveal><Agendamento /></Reveal>
         <Reveal><Diagnostico /></Reveal>
       </main>
       <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na AVORA.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><span aria-hidden className="fx-pulse-ring" /><MessageCircle aria-hidden /></a>
@@ -591,6 +592,42 @@ const schema = z.object({
   nome: z.string().trim().min(2, "Informe seu nome").max(80),
   contato: z.string().trim().min(8, "Informe WhatsApp ou e-mail").max(120),
 });
+
+function Agendamento() {
+  const dias: Date[]=[];
+  const cursor=new Date();
+  while(dias.length<6){
+    cursor.setDate(cursor.getDate()+1);
+    if(cursor.getDay()!==0) dias.push(new Date(cursor));
+  }
+  const horarios=["09:00","10:00","11:00","14:00","15:00","16:00","17:00"];
+  const [dia,setDia]=useState(0);
+  const [hora,setHora]=useState("");
+  const dataTexto=dias[dia].toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"});
+  const link=hora?whatsappLink(`Olá! Quero agendar uma conversa sobre meu projeto na AVORA. ${dataTexto} às ${hora}. Pode confirmar?`):null;
+  return <section id="agendamento" aria-labelledby="agendamento-title" className="scroll-mt-20 px-5 py-20">
+    <div className="mx-auto max-w-6xl">
+      <SectionTitle kicker="Agendamento online" title="Escolha um horário e fale comigo" sub="Conversa gratuita de diagnóstico, sem compromisso. Você escolhe o dia e a hora, confirma no WhatsApp e eu respondo confirmando."/>
+      <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-border bg-card p-6 shadow-glow sm:p-8">
+        <p className="text-sm font-bold uppercase tracking-widest text-primary">1. Escolha o dia</p>
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
+          {dias.map((d,i)=><button key={d.toISOString()} type="button" aria-pressed={dia===i} onClick={()=>setDia(i)} className={`rounded-xl border px-2 py-3 text-center ${dia===i?"border-primary bg-primary text-primary-foreground":"border-border bg-background"}`}>
+            <span className="block text-xs font-semibold capitalize">{d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")}</span>
+            <span className="mt-1 block font-display text-lg font-extrabold">{d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}</span>
+          </button>)}
+        </div>
+        <p className="mt-8 text-sm font-bold uppercase tracking-widest text-primary">2. Escolha a hora</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {horarios.map(h=><button key={h} type="button" aria-pressed={hora===h} onClick={()=>setHora(h)} className={`rounded-full border px-5 py-3 font-bold ${hora===h?"border-primary bg-primary text-primary-foreground":"border-border bg-background"}`}>{h}</button>)}
+        </div>
+        <a href={link??"#agendamento"} aria-disabled={!link} onClick={e=>{if(!link)e.preventDefault();}} className={`mt-8 flex items-center justify-center rounded-full px-7 py-4 font-bold ${link?"bg-primary text-primary-foreground":"cursor-not-allowed bg-muted text-muted-foreground"}`}>
+          {hora?`Confirmar ${dataTexto} às ${hora} no WhatsApp`:"Escolha um horário para confirmar"}
+        </a>
+        <p className="mt-4 text-center text-xs text-muted-foreground">Atendimento de segunda a sábado. A confirmação final do horário é feita no WhatsApp.</p>
+      </div>
+    </div>
+  </section>;
+}
 
 function Diagnostico() {
   const [errors, setErrors] = useState<Record<string, string>>({});

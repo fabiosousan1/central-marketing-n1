@@ -100,10 +100,10 @@ function Index() {
       <main id="conteudo">
         <Hero />
         <Marquee />
+        <Reveal><PortfolioReal /></Reveal>
         <Reveal><LandingDestaque /></Reveal>
         <Reveal><InstitucionalDestaque /></Reveal>
         <Reveal><AppsDestaque /></Reveal>
-        <Reveal><PortfolioReal /></Reveal>
         <Reveal><Demos /></Reveal>
         <Reveal><CarrosselSites /></Reveal>
         <Reveal><Especialidades /></Reveal>

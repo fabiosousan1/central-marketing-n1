@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://fabiosousan1.github.io/central-marketing-n1/sitemap.xml

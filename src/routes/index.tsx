@@ -73,7 +73,7 @@ function Reveal({ children }: { children: ReactNode }) {
   );
 }
 
-const marqueeItens = ["Landing Pages", "Sites Institucionais", "Aplicativos", "São José dos Campos", "Todo o Brasil", "Diagnóstico gratuito"];
+const marqueeItens = ["Landing Pages", "Sites Institucionais", "Sites de Quiz", "Aplicativos", "São José dos Campos", "Todo o Brasil", "Diagnóstico gratuito"];
 
 function Marquee() {
   const items = [...marqueeItens, ...marqueeItens];
@@ -104,6 +104,7 @@ function Index() {
         <Reveal><LandingDestaque /></Reveal>
         <Reveal><InstitucionalDestaque /></Reveal>
         <Reveal><AppsDestaque /></Reveal>
+        <Reveal><QuizDestaque /></Reveal>
         <Reveal><Demos /></Reveal>
         <Reveal><CarrosselSites /></Reveal>
         <Reveal><Especialidades /></Reveal>
@@ -119,7 +120,12 @@ function Index() {
       <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na AVORA.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><span aria-hidden className="fx-pulse-ring" /><MessageCircle aria-hidden /></a>
       <footer className="border-t border-border px-5 py-10 text-center text-sm text-muted-foreground">
         <p className="flex items-center gap-2 font-display font-extrabold text-foreground"><img src="./favicon.svg" alt="" className="h-7 w-7 rounded-md" />AVORA</p>
-        <p className="mt-2">Landing pages, sites institucionais e apps para empreendedores.</p>
+        <p className="mt-2">Landing pages, sites institucionais, sites de quiz e apps para empreendedores.</p>
+        <nav aria-label="Cidades atendidas" className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <a href="./criacao-de-sites-sao-jose-dos-campos.html" className="hover:text-foreground hover:underline">Criação de sites em São José dos Campos</a>
+          <a href="./criacao-de-sites-jacarei.html" className="hover:text-foreground hover:underline">Criação de sites em Jacareí</a>
+          <a href="./criacao-de-sites-taubate.html" className="hover:text-foreground hover:underline">Criação de sites em Taubaté</a>
+        </nav>
         <p className="mt-4">© {new Date().getFullYear()} AVORA</p>
       </footer>
     </div>
@@ -455,6 +461,25 @@ function PortfolioReal() {
       </div>
     </section>
   );
+}
+
+function QuizDestaque() {
+  return <section aria-labelledby="quiz-title" className="bg-light px-5 py-20 text-light-foreground">
+    <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-primary">Sites de quiz</p>
+        <h2 id="quiz-title" className="mt-4 text-4xl font-black sm:text-5xl">Perguntas que viram clientes.</h2>
+        <p className="mt-5 text-lg text-white/80">A pessoa responde um quiz rápido no celular. Cada resposta vira informação no seu banco de dados. No final, ela deixa o contato ou cai direto na sua página de venda.</p>
+        <ul className="mt-6 space-y-3">{["Perguntas que qualificam quem está do outro lado","Banco de dados com as respostas de cada pessoa","Captura de WhatsApp, Instagram ou e-mail no final","Direciona para a landing page ou para o seu time chamar"].map(t=><li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-primary" aria-hidden />{t}</li>)}</ul>
+        <p className="mt-7 text-sm text-white/80">Exemplo real no ar: o quiz <strong className="text-white">Crescer Certo</strong>, no portfólio acima. Projeto sob medida, com preço fechado no diagnóstico gratuito.</p>
+        <a href="#diagnostico" className="mt-5 inline-flex items-center rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground">Quero meu site de quiz <ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a>
+      </div>
+      <figure className="overflow-hidden rounded-3xl border border-white/15">
+        <img src="./site-quiz.jpg" alt="Exemplo de site de quiz no celular, com pergunta, alternativas e barra de progresso" width="1280" height="853" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+        <figcaption className="bg-white px-4 py-2 text-xs text-neutral-600">Exemplo ilustrativo de site de quiz</figcaption>
+      </figure>
+    </div>
+  </section>;
 }
 
 function Demos() {

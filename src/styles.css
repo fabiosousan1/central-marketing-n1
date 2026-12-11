@@ -170,3 +170,35 @@
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 }
 @media (prefers-reduced-motion: no-preference) { main a, main button { transition: background-color .2s, color .2s, transform .2s; } main a:hover, main button:hover { transform: translateY(-2px); } }
+
+/* Efeitos fortes AVORA: brilho dourado, flutuação, letreiro, revelação ao rolar. */
+@keyframes fx-shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes fx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes fx-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes fx-pulse-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes fx-glow-pulse { 0%, 100% { box-shadow: 0 20px 60px -20px color-mix(in oklab, var(--primary) 55%, transparent); } 50% { box-shadow: 0 20px 80px -10px color-mix(in oklab, var(--primary) 85%, transparent); } }
+@keyframes fx-spin-slow { to { transform: rotate(360deg); } }
+@keyframes fx-hero-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fx-shine-sweep { 0%, 55% { transform: translateX(-120%); } 90%, 100% { transform: translateX(120%); } }
+
+.fx-shimmer-text { background: linear-gradient(100deg, var(--primary) 20%, #fff7d6 40%, var(--primary) 60%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fx-shimmer 3.5s linear infinite; }
+.fx-float-slow { animation: fx-float 6s ease-in-out infinite; }
+.fx-float-slower { animation: fx-float 8s ease-in-out 1.2s infinite; }
+.fx-marquee { overflow: hidden; }
+.fx-marquee-track { display: flex; width: max-content; animation: fx-marquee 22s linear infinite; }
+.fx-reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.fx-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.fx-card { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.fx-card:hover { transform: translateY(-6px); border-color: color-mix(in oklab, var(--primary) 65%, transparent); box-shadow: var(--shadow-glow); }
+.fx-shine { position: relative; overflow: hidden; }
+.fx-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 45%) 50%, transparent 60%); transform: translateX(-120%); animation: fx-shine-sweep 3.2s ease-in-out infinite; pointer-events: none; }
+.fx-pulse-ring { position: absolute; inset: 0; border-radius: 9999px; border: 2px solid var(--primary); animation: fx-pulse-ring 2s ease-out infinite; pointer-events: none; }
+.fx-glow-pulse { animation: fx-glow-pulse 3.5s ease-in-out infinite; }
+.fx-spin-slow { animation: fx-spin-slow 24s linear infinite; }
+.fx-hero-in { animation: fx-hero-in .8s ease both; }
+.fx-hero-in-delay { animation: fx-hero-in .8s ease .15s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-shimmer-text, .fx-float-slow, .fx-float-slower, .fx-marquee-track, .fx-shine::after, .fx-pulse-ring, .fx-glow-pulse, .fx-spin-slow, .fx-hero-in, .fx-hero-in-delay { animation: none !important; }
+  .fx-reveal { opacity: 1; transform: none; transition: none; }
+}

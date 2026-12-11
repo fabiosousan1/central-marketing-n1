@@ -103,6 +103,7 @@ function Index() {
         <Reveal><LandingDestaque /></Reveal>
         <Reveal><InstitucionalDestaque /></Reveal>
         <Reveal><AppsDestaque /></Reveal>
+        <Reveal><PortfolioReal /></Reveal>
         <Reveal><Demos /></Reveal>
         <Reveal><Especialidades /></Reveal>
         <Reveal><Diferenciais /></Reveal>
@@ -125,7 +126,7 @@ function Index() {
 
 function Header() {
   const [open,setOpen]=useState(false);
-  const links=[["#ofertas","Serviços e preços"],["#demos","Portfólio"],["#processo","Como funciona"],["#faq","Dúvidas"]];
+  const links=[["#ofertas","Serviços e preços"],["#portfolio","Portfólio"],["#processo","Como funciona"],["#faq","Dúvidas"]];
   return <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
     <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
       <a href="#conteudo" onClick={()=>setOpen(false)} className="flex items-center gap-2 font-display text-lg font-black tracking-tight"><img src="./favicon.svg" alt="" className="h-8 w-8 rounded-lg" />AVORA</a>
@@ -179,7 +180,7 @@ function DeviceMockup() {
           <p className="relative text-xs font-bold tracking-widest">DESIGN. TECNOLOGIA. PRESENÇA.</p>
           <p className="relative mt-12 max-w-sm font-display text-4xl font-black leading-none sm:text-5xl">O futuro do seu negócio começa aqui.</p>
           <p className="relative mt-5 max-w-xs text-sm">Uma experiência digital criada para conectar pessoas e marcas.</p>
-          <a href="#demos" className="relative mt-8 inline-flex rounded-full bg-light-foreground px-5 py-3 text-sm font-bold text-light">Explore os projetos ↗</a>
+          <a href="#portfolio" className="relative mt-8 inline-flex rounded-full bg-light-foreground px-5 py-3 text-sm font-bold text-light">Explore os projetos ↗</a>
         </div>
         <div className="grid grid-cols-3 divide-x divide-border text-center text-xs font-semibold"><span className="p-4">DESIGN</span><span className="p-4">WEB</span><span className="p-4">APPS</span></div>
       </div>
@@ -377,6 +378,53 @@ function PortfolioVisual({index}:{index:number}) {
   return <svg viewBox="0 0 480 300" role="img" aria-label={["Ilustração de produtos de estética","Ilustração de escritório jurídico","Ilustração de residência contemporânea","Ilustração de aplicativo de agenda"][index]} className="h-auto w-full rounded-2xl">
     {index===0?<><rect width="480" height="300" fill="#c4a58f"/><circle cx="350" cy="90" r="115" fill="#ead8c6"/><rect x="35" y="225" width="410" height="75" rx="8" fill="#a58370"/><rect x="95" y="105" width="105" height="135" rx="18" fill="#f4e9dc"/><rect x="118" y="76" width="59" height="38" rx="5" fill="#59443a"/><rect x="238" y="145" width="130" height="95" rx="12" fill="#e8d7c4"/><rect x="238" y="130" width="130" height="23" rx="5" fill="#655044"/><path d="M395 230 Q370 130 435 45 M405 160 Q345 120 350 70" stroke="#59674e" strokeWidth="6" fill="none"/><text x="147" y="177" textAnchor="middle" fill="#59443a" fontSize="14" letterSpacing="3">MAISON</text></>:index===1?<><rect width="480" height="300" fill="#142331"/><rect x="28" y="25" width="220" height="220" fill="#526676"/><path d="M138 25V245 M28 135H248" stroke="#a6b4bc" strokeWidth="4"/><rect x="0" y="235" width="480" height="65" fill="#694e39"/><rect x="270" y="45" width="175" height="180" fill="#253b4b"/>{[0,1,2,3,4].map(i=><rect key={i} x={280+i*30} y={80+i%2*15} width="22" height={130-i%2*15} fill={i%2?"#a58a5a":"#536e80"}/>)}<path d="M130 235V185H345V235" fill="#b99b76"/><rect x="195" y="150" width="100" height="65" rx="5" fill="#d5d9db"/><rect x="210" y="165" width="70" height="38" fill="#233343"/></>:index===2?<><rect width="480" height="300" fill="#aebfbe"/><circle cx="390" cy="52" r="32" fill="#f5e5c0"/><path d="M0 230 Q130 185 260 230 T480 220V300H0Z" fill="#718b70"/><path d="M75 110L245 50L410 110V250H75Z" fill="#eae2d5"/><path d="M55 115L245 40L430 115" stroke="#384746" strokeWidth="13" fill="none"/><rect x="102" y="132" width="118" height="90" fill="#607e83"/><rect x="250" y="132" width="130" height="90" fill="#607e83"/><path d="M161 132V222 M315 132V222" stroke="#eae2d5" strokeWidth="5"/><path d="M205 300L245 250H290L340 300" fill="#c4b8a5"/></>:<><rect width="480" height="300" fill="#bcb0e3"/><circle cx="370" cy="90" r="100" fill="#dcd3f6"/><rect x="145" y="15" width="190" height="270" rx="25" fill="#302745"/><rect x="155" y="27" width="170" height="246" rx="17" fill="#faf8ff"/><text x="172" y="61" fontSize="16" fontWeight="bold" fill="#302745">Minha agenda</text>{[0,1,2].map(i=><g key={i}><rect x="170" y={80+i*50} width="140" height="39" rx="8" fill="#e6dff7"/><circle cx="184" cy={99+i*50} r="5" fill="#7359ad"/><text x="198" y={104+i*50} fontSize="12" fill="#302745">{["09:00 · Avaliação","14:00 · Atendimento","16:00 · Reunião"][i]}</text></g>)}<rect x="170" y="235" width="140" height="24" rx="12" fill="#7359ad"/></>}
   </svg>;
+}
+
+const portfolioReal = [
+  {
+    nome: "Criativo Magnético",
+    categoria: "Landing page · Página de vendas",
+    descricao: "Página de vendas do curso do Fabio Sousa, em domínio próprio, apresentando os 8 módulos do método e levando o visitante ao checkout.",
+    url: "https://criativomagneticon1.com.br/",
+    dominio: "criativomagneticon1.com.br",
+  },
+  {
+    nome: "AIRV Engenharia",
+    categoria: "Site institucional",
+    descricao: "Site de automação industrial, projetos elétricos e segurança do trabalho, com portfólio de projetos como a rotativa Harris M200, a Rama na Colômbia e um centro de medição condominial.",
+    url: "https://airv-safety-and-systems.lovable.app/",
+    dominio: "airv-safety-and-systems.lovable.app",
+  },
+  {
+    nome: "Crescer Certo",
+    categoria: "Landing page · Quiz de captação",
+    descricao: "Quiz de captação de menos de 2 minutos para descobrir o perfil de quem quer ganhar dinheiro com produtos de saúde, bem-estar e perfumaria comprados todo mês.",
+    url: "https://crescercerto.lovable.app",
+    dominio: "crescercerto.lovable.app",
+  },
+];
+
+function PortfolioReal() {
+  return (
+    <section id="portfolio" className="scroll-mt-20 px-5 py-20">
+      <div className="mx-auto max-w-6xl">
+        <SectionTitle kicker="Portfólio" title="Projetos reais no ar" sub="Sites publicados que você pode abrir e conhecer agora. Abaixo, as demonstrações por segmento continuam identificadas como fictícias." />
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {portfolioReal.map((projeto) => (
+            <article key={projeto.nome} className="fx-card flex flex-col rounded-2xl border border-border p-6">
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">{projeto.categoria}</p>
+              <h3 className="mt-3 text-2xl font-black">{projeto.nome}</h3>
+              <p className="mt-3 flex-1 text-sm text-muted-foreground">{projeto.descricao}</p>
+              <p className="mt-5 break-all text-xs text-muted-foreground">{projeto.dominio}</p>
+              <a href={projeto.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir o site ${projeto.nome} em nova aba`} className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+                Abrir site <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Demos() {

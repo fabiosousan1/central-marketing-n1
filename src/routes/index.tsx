@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { z } from "zod";
 import {
   ArrowRight, Search, Smartphone, MessageCircle, LayoutTemplate,
@@ -47,6 +47,49 @@ export const Route = createFileRoute("/")({
 
 const CTA = "Quero atrair mais clientes";
 
+function Reveal({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            el.classList.add("is-visible");
+            io.disconnect();
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="fx-reveal">
+      {children}
+    </div>
+  );
+}
+
+const marqueeItens = ["Landing Pages", "Sites Institucionais", "Aplicativos", "São José dos Campos", "Todo o Brasil", "Diagnóstico gratuito"];
+
+function Marquee() {
+  const items = [...marqueeItens, ...marqueeItens];
+  return (
+    <div aria-hidden className="fx-marquee border-y border-primary/30 bg-primary/10 py-3">
+      <div className="fx-marquee-track">
+        {items.map((t, i) => (
+          <span key={i} className="mx-6 flex items-center gap-6 whitespace-nowrap text-sm font-bold uppercase tracking-widest text-primary">
+            {t} <span className="text-foreground/40">•</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -56,20 +99,21 @@ function Index() {
       <Header />
       <main id="conteudo">
         <Hero />
-        <LandingDestaque />
-        <InstitucionalDestaque />
-        <AppsDestaque />
-        <Demos />
-        <Especialidades />
-        <Diferenciais />
-        <Fundador />
-        <Ofertas />
-        <Comparativo />
-        <Processo />
-        <Faq />
-        <Diagnostico />
+        <Marquee />
+        <Reveal><LandingDestaque /></Reveal>
+        <Reveal><InstitucionalDestaque /></Reveal>
+        <Reveal><AppsDestaque /></Reveal>
+        <Reveal><Demos /></Reveal>
+        <Reveal><Especialidades /></Reveal>
+        <Reveal><Diferenciais /></Reveal>
+        <Reveal><Fundador /></Reveal>
+        <Reveal><Ofertas /></Reveal>
+        <Reveal><Comparativo /></Reveal>
+        <Reveal><Processo /></Reveal>
+        <Reveal><Faq /></Reveal>
+        <Reveal><Diagnostico /></Reveal>
       </main>
-      <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na AVORA.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><MessageCircle aria-hidden /></a>
+      <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na AVORA.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><span aria-hidden className="fx-pulse-ring" /><MessageCircle aria-hidden /></a>
       <footer className="border-t border-border px-5 py-10 text-center text-sm text-muted-foreground">
         <p className="font-display font-extrabold text-foreground">AVORA</p>
         <p className="mt-2">Landing pages, sites institucionais e apps para empreendedores.</p>
@@ -96,19 +140,21 @@ function Hero() {
   return (
     <section className="relative overflow-hidden px-5 pb-16 pt-12 md:pb-24 md:pt-20">
       <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-primary/20 blur-3xl" />
+      <div aria-hidden className="fx-float-slow pointer-events-none absolute left-[8%] top-24 h-24 w-24 rounded-full bg-primary/30 blur-2xl" />
+      <div aria-hidden className="fx-float-slower pointer-events-none absolute bottom-10 right-[12%] h-16 w-16 rounded-full bg-primary/25 blur-xl" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-        <div>
+        <div className="fx-hero-in">
           <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-medium uppercase tracking-widest text-primary">
             <Search className="h-3.5 w-3.5" aria-hidden /> Presença digital que vende
           </p>
           <h1 className="mt-5 text-4xl font-black leading-[1.05] sm:text-5xl lg:text-6xl">
-            Quando seu cliente pesquisa no Google, ele encontra <span className="text-primary">você</span> ou seu concorrente?
+            Quando seu cliente pesquisa no Google, ele encontra <span className="fx-shimmer-text">você</span> ou seu concorrente?
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
             Criamos landing pages para transformar interesse em pedidos de orçamento, sites institucionais para valorizar sua marca e aplicativos para simplificar a rotina de empreendedores.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#diagnostico" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-bold text-primary-foreground shadow-glow hover:opacity-90">
+            <a href="#diagnostico" className="fx-shine inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-bold text-primary-foreground shadow-glow hover:opacity-90">
               {CTA} <ArrowRight className="h-5 w-5" aria-hidden />
             </a>
             <a href="#ofertas" className="inline-flex items-center justify-center rounded-full border border-border px-7 py-4 text-base font-semibold hover:bg-muted">
@@ -125,11 +171,11 @@ function Hero() {
 
 function DeviceMockup() {
   return (
-    <div className="relative mx-auto w-full max-w-xl">
-      <div className="overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-glow">
+    <div className="fx-hero-in-delay relative mx-auto w-full max-w-xl">
+      <div className="fx-glow-pulse overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-glow">
         <div className="flex items-center justify-between border-b border-border px-5 py-3 text-xs text-muted-foreground"><span>● ● ●</span><span>AVORA</span></div>
         <div className="relative overflow-hidden bg-light p-8 text-light-foreground sm:p-12">
-          <div aria-hidden className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[40px] border-primary/30" />
+          <div aria-hidden className="fx-spin-slow absolute -right-16 -top-16 h-64 w-64 rounded-full border-[40px] border-primary/30" />
           <p className="relative text-xs font-bold tracking-widest">DESIGN. TECNOLOGIA. PRESENÇA.</p>
           <p className="relative mt-12 max-w-sm font-display text-4xl font-black leading-none sm:text-5xl">O futuro do seu negócio começa aqui.</p>
           <p className="relative mt-5 max-w-xs text-sm">Uma experiência digital criada para conectar pessoas e marcas.</p>
@@ -173,7 +219,7 @@ function Diferenciais() {
         </div>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {diferenciais.map(({ icon: Icon, t, d }) => (
-            <li key={t} className="rounded-2xl border border-light-foreground/10 p-6">
+            <li key={t} className="fx-card rounded-2xl border border-light-foreground/10 p-6">
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-light-foreground text-primary"><Icon className="h-5 w-5" aria-hidden /></span>
               <h3 className="mt-4 text-lg font-extrabold">{t}</h3>
               <p className="mt-2 text-sm text-light-foreground/75">{d}</p>
@@ -196,6 +242,10 @@ function LandingDestaque() {
         <p className="mt-7 text-sm text-muted-foreground">Projetos a partir de <strong className="text-foreground">R$600</strong>. Valor final conforme escopo.</p>
         <a href="#diagnostico" className="mt-5 inline-flex rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground">Quero minha landing page <ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a>
       </div>
+      <figure className="mb-6 overflow-hidden rounded-3xl border border-primary/30">
+        <img src="./site-landing.jpg" alt="Exemplo de landing page escura com dourado, com destaque para os serviços e botão de WhatsApp" width="1920" height="1280" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+        <figcaption className="bg-card px-4 py-2 text-xs text-muted-foreground">Exemplo ilustrativo de landing page</figcaption>
+      </figure>
       <div className="rounded-3xl border border-primary/30 bg-card p-7 sm:p-10">
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Como funciona</p>
         {[
@@ -211,6 +261,10 @@ function LandingDestaque() {
 function InstitucionalDestaque() {
   return <section aria-labelledby="institucional-title" className="bg-light px-5 py-20 text-light-foreground">
     <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+      <figure className="mb-6 overflow-hidden rounded-2xl border border-light-foreground/15">
+        <img src="./site-institucional.jpg" alt="Exemplo de site institucional escuro com dourado, com apresentação da empresa, serviços e contato" width="1920" height="1280" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+        <figcaption className="bg-white px-4 py-2 text-xs text-neutral-600">Exemplo ilustrativo de site institucional</figcaption>
+      </figure>
       <div className="overflow-hidden rounded-2xl border border-light-foreground/15 bg-white shadow-xl">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 px-6 py-4 text-xs font-bold"><span>ESTÚDIO / EMPRESA</span><span>Sobre · Serviços · Contato</span></div>
         <div className="bg-neutral-900 p-8 text-white sm:p-12"><p className="text-xs uppercase tracking-widest text-primary">Presença profissional</p><p className="mt-8 font-display text-4xl font-black">Uma marca. Uma história. Um endereço digital.</p><p className="mt-5 text-sm text-neutral-300">Conheça nossa empresa e nossas soluções.</p></div>
@@ -241,6 +295,10 @@ function AppsDestaque() {
         <p className="mt-7 text-sm text-muted-foreground">Projetos simples a partir de <strong className="text-foreground">R$500</strong>. Integrações e funcionalidades avançadas sob orçamento.</p>
         <a href="#diagnostico" className="mt-5 inline-flex items-center rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground">Quero meu aplicativo <ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a>
       </div>
+      <figure className="mx-auto mb-6 w-full max-w-sm overflow-hidden rounded-[2rem] border border-primary/30">
+        <img src="./site-app.jpg" alt="Exemplo de aplicativo de agendamento em celular, com serviços, datas e horários" width="1008" height="2128" loading="lazy" className="aspect-[4/3] w-full object-cover object-top" />
+        <figcaption className="bg-card px-4 py-2 text-xs text-muted-foreground">Exemplo ilustrativo de aplicativo</figcaption>
+      </figure>
       <div className="mx-auto w-full max-w-sm rounded-[2rem] border border-primary/30 bg-card p-6 shadow-glow">
         <p className="text-xs uppercase tracking-widest text-primary">Demonstração interativa</p>
         <h3 className="mt-4 text-2xl font-black">Minha agenda</h3>
@@ -288,7 +346,7 @@ function Ofertas() {
         </div>
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {ofertas.map(({ icon: Icon, nome, preco, prazo, desc, itens, destaque }) => (
-            <article key={nome} className={`flex flex-col rounded-2xl border p-7 ${destaque ? "border-primary bg-card shadow-glow" : "border-border bg-card"}`}>
+            <article key={nome} className={`fx-card flex flex-col rounded-2xl border p-7 ${destaque ? "border-primary bg-card shadow-glow" : "border-border bg-card"}`}>
               <Icon className="h-7 w-7 text-primary" aria-hidden />
               <h3 className="mt-4 text-xl font-extrabold">{nome}</h3>
               <p className="mt-2 font-display text-3xl font-black text-primary">{preco}</p>
@@ -367,7 +425,7 @@ function Especialidades() {
     ["Profissionais liberais","Apresente sua atuação e facilite o contato de novos clientes."],
     ["Prestadores de serviços","Mostre serviços, áreas atendidas e canais de contato."],
     ["Empreendedores digitais","Transforme uma ideia em uma ferramenta digital para vender."]
-  ].map(([title,desc])=><article key={title} className="rounded-2xl border border-border p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{desc}</p><a href="#diagnostico" className="mt-5 inline-block text-sm font-semibold text-primary">Conversar sobre meu projeto ↗</a></article>)}</div></div></section>;
+  ].map(([title,desc])=><article key={title} className="fx-card rounded-2xl border border-border p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{desc}</p><a href="#diagnostico" className="mt-5 inline-block text-sm font-semibold text-primary">Conversar sobre meu projeto ↗</a></article>)}</div></div></section>;
 }
 
 const passos = [
@@ -436,7 +494,7 @@ function Processo() {
         </div>
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {passos.map((p, i) => (
-            <li key={p.t} className="rounded-2xl border border-border p-6">
+            <li key={p.t} className="fx-card rounded-2xl border border-border p-6">
               <span className="font-display text-4xl font-black text-primary">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 text-lg font-extrabold">{p.t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.d}</p>

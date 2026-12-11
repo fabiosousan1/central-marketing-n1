@@ -117,14 +117,14 @@ function Index() {
         <Reveal><Agendamento /></Reveal>
         <Reveal><Diagnostico /></Reveal>
       </main>
-      <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na AVORA.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><span aria-hidden className="fx-pulse-ring" /><MessageCircle aria-hidden /></a>
-      <footer className="border-t border-border px-5 py-10 text-center text-sm text-muted-foreground">
+      <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na AVORA.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-4 right-4 z-40 flex h-12 w-12 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><span aria-hidden className="fx-pulse-ring" /><MessageCircle aria-hidden /></a>
+      <footer className="border-t border-border px-5 pb-24 pt-10 text-center text-sm text-muted-foreground sm:pb-10">
         <p className="flex items-center gap-2 font-display font-extrabold text-foreground"><img src="./favicon.svg" alt="" className="h-7 w-7 rounded-md" />AVORA</p>
         <p className="mt-2">Landing pages, sites institucionais, sites de quiz e apps para empreendedores.</p>
         <nav aria-label="Cidades atendidas" className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
-          <a href="./criacao-de-sites-sao-jose-dos-campos.html" className="hover:text-foreground hover:underline">Criação de sites em São José dos Campos</a>
-          <a href="./criacao-de-sites-jacarei.html" className="hover:text-foreground hover:underline">Criação de sites em Jacareí</a>
-          <a href="./criacao-de-sites-taubate.html" className="hover:text-foreground hover:underline">Criação de sites em Taubaté</a>
+          <a href="./criacao-de-sites-sao-jose-dos-campos.html" className="inline-flex min-h-11 items-center hover:text-foreground hover:underline">Criação de sites em São José dos Campos</a>
+          <a href="./criacao-de-sites-jacarei.html" className="inline-flex min-h-11 items-center hover:text-foreground hover:underline">Criação de sites em Jacareí</a>
+          <a href="./criacao-de-sites-taubate.html" className="inline-flex min-h-11 items-center hover:text-foreground hover:underline">Criação de sites em Taubaté</a>
         </nav>
         <p className="mt-4">© {new Date().getFullYear()} AVORA</p>
       </footer>
@@ -156,7 +156,7 @@ function Hero() {
           <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-medium uppercase tracking-widest text-primary">
             <Search className="h-3.5 w-3.5" aria-hidden /> Presença digital que vende
           </p>
-          <h1 className="mt-5 text-4xl font-black leading-[1.05] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-[2.1rem] font-black leading-[1.08] sm:text-5xl lg:text-6xl">
             Quando seu cliente pesquisa no Google, ele encontra <span className="fx-shimmer-text">você</span> ou seu concorrente?
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
@@ -220,7 +220,7 @@ function SectionTitle({ kicker, title, sub }: { kicker: string; title: string; s
 
 function Diferenciais() {
   return (
-    <section id="diferenciais" aria-labelledby="d-t" className="scroll-mt-20 bg-light px-5 py-20 text-light-foreground">
+    <section id="diferenciais" aria-labelledby="d-t" className="scroll-mt-20 bg-light px-5 py-14 sm:py-20 text-light-foreground">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Diferenciais</p>
@@ -241,15 +241,15 @@ function Diferenciais() {
 }
 
 function LandingDestaque() {
-  return <section aria-labelledby="lp-title" className="border-y border-border px-5 py-20">
+  return <section aria-labelledby="lp-title" className="border-y border-border px-5 py-14 sm:py-20">
     <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-primary">Nossa especialidade · Landing pages</p>
-        <h2 id="lp-title" className="mt-4 text-4xl font-black sm:text-5xl">Você atrai a atenção. Sua página ajuda a transformar interesse em clientes.</h2>
+        <h2 id="lp-title" className="mt-4 text-3xl font-black sm:text-5xl">Você atrai a atenção. Sua página ajuda a transformar interesse em clientes.</h2>
         <p className="mt-5 text-lg text-muted-foreground">Não desperdice o interesse de quem chega pelo Instagram, Google ou anúncios. Apresente sua oferta, esclareça dúvidas e facilite o pedido de orçamento em uma única página.</p>
         <ul className="mt-6 space-y-3">{["Uma oferta clara e uma ação principal","Design adaptado ao celular","Contato direto pelo WhatsApp","Estrutura para campanhas e mensuração"].map(item=><li key={item} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-primary" aria-hidden />{item}</li>)}</ul>
         <p className="mt-7 text-sm text-muted-foreground">Projetos a partir de <strong className="text-foreground">R$600</strong>. Valor final conforme escopo.</p>
-        <a href="#diagnostico" className="mt-5 inline-flex rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground">Quero minha landing page <ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a>
+        <a href="#diagnostico" className="mt-5 flex w-full items-center justify-center rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground sm:inline-flex sm:w-auto">Quero minha landing page <ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a>
       </div>
       <figure className="mb-6 overflow-hidden rounded-3xl border border-primary/30">
         <img src="./site-landing.jpg" alt="Exemplo de landing page escura com dourado, com destaque para os serviços e botão de WhatsApp" width="1920" height="1280" loading="lazy" className="aspect-[3/2] w-full object-cover" />
@@ -268,7 +268,7 @@ function LandingDestaque() {
 }
 
 function InstitucionalDestaque() {
-  return <section aria-labelledby="institucional-title" className="bg-light px-5 py-20 text-light-foreground">
+  return <section aria-labelledby="institucional-title" className="bg-light px-5 py-14 sm:py-20 text-light-foreground">
     <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
       <figure className="mb-6 overflow-hidden rounded-2xl border border-light-foreground/15">
         <img src="./site-institucional.jpg" alt="Exemplo de site institucional escuro com dourado, com apresentação da empresa, serviços e contato" width="1920" height="1280" loading="lazy" className="aspect-[3/2] w-full object-cover" />
@@ -282,7 +282,7 @@ function InstitucionalDestaque() {
       </div>
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-white/70">Sites institucionais</p>
-        <h2 id="institucional-title" className="mt-4 text-4xl font-black sm:text-5xl">Sua empresa precisa transmitir confiança antes mesmo do primeiro contato.</h2>
+        <h2 id="institucional-title" className="mt-4 text-3xl font-black sm:text-5xl">Sua empresa precisa transmitir confiança antes mesmo do primeiro contato.</h2>
         <p className="mt-5 text-lg text-white/80">Tenha um endereço digital próprio para apresentar sua história, seus serviços e seus diferenciais. Ajude quem pesquisa sua empresa a entender por que escolher você.</p>
         <ul className="mt-6 space-y-3">{["Páginas sobre a empresa, serviços e contato","Identidade visual alinhada à sua marca","Design responsivo e estrutura técnica para SEO","Canais de atendimento e formulário de contato"].map(t=><li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-primary" aria-hidden />{t}</li>)}</ul>
         <p className="mt-7 text-sm text-white/80">Investimento de <strong>R$1.000 a R$2.000</strong>, conforme escopo.</p>
@@ -294,11 +294,11 @@ function InstitucionalDestaque() {
 
 function AppsDestaque() {
   const [slot,setSlot] = useState("");
-  return <section aria-labelledby="apps-title" className="px-5 py-20">
+  return <section aria-labelledby="apps-title" className="px-5 py-14 sm:py-20">
     <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-primary">Apps para empreendedores</p>
-        <h2 id="apps-title" className="mt-4 text-4xl font-black sm:text-5xl">Menos tarefas repetitivas. Mais tempo para seu negócio.</h2>
+        <h2 id="apps-title" className="mt-4 text-3xl font-black sm:text-5xl">Menos tarefas repetitivas. Mais tempo para seu negócio.</h2>
         <p className="mt-5 text-lg text-muted-foreground">Criamos ferramentas digitais sob medida para organizar agendamentos, apresentar serviços e simplificar processos do dia a dia.</p>
         <ul className="mt-6 space-y-3">{["Agendas e solicitações de atendimento","Catálogos digitais de serviços","Formulários e organização de informações","Interfaces adaptadas ao celular"].map(t=><li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-primary" aria-hidden />{t}</li>)}</ul>
         <p className="mt-7 text-sm text-muted-foreground">Projetos simples a partir de <strong className="text-foreground">R$500</strong>. Integrações e funcionalidades avançadas sob orçamento.</p>
@@ -322,7 +322,7 @@ function AppsDestaque() {
 
 function Fundador() {
   return (
-    <section id="fundador" aria-labelledby="fundador-t" className="scroll-mt-20 px-5 py-20">
+    <section id="fundador" aria-labelledby="fundador-t" className="scroll-mt-20 px-5 py-14 sm:py-20">
       <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[auto_1fr]">
         <img src="./fundador.jpg" alt="Fábio Sousa, fundador da AVORA" width="402" height="600" loading="lazy" className="aspect-[2/3] w-56 rounded-2xl border-2 border-primary object-cover sm:w-64" />
         <div>
@@ -346,7 +346,7 @@ const ofertas = [
 
 function Ofertas() {
   return (
-    <section id="ofertas" aria-labelledby="o-t" className="scroll-mt-20 px-5 py-20">
+    <section id="ofertas" aria-labelledby="o-t" className="scroll-mt-20 px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Ofertas</p>
@@ -428,10 +428,10 @@ function PortfolioReal() {
   },[pausado]);
   const ir=(n:number)=>setI((n+portfolioReal.length)%portfolioReal.length);
   return (
-    <section id="portfolio" className="scroll-mt-20 px-5 py-20">
+    <section id="portfolio" className="scroll-mt-20 px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <SectionTitle kicker="Portfólio" title="Projetos reais no ar" sub="Sites publicados que você pode abrir e conhecer agora. Abaixo, as demonstrações por segmento continuam identificadas como fictícias." />
-        <div className="relative mt-10 overflow-hidden rounded-3xl border border-border bg-card shadow-glow" onMouseEnter={()=>setPausado(true)} onMouseLeave={()=>setPausado(false)} onFocus={()=>setPausado(true)} onBlur={()=>setPausado(false)}>
+        <div className="relative mt-10 overflow-hidden rounded-3xl border border-border bg-card shadow-glow" onMouseEnter={()=>setPausado(true)} onMouseLeave={()=>setPausado(false)} onFocus={()=>setPausado(true)} onBlur={()=>setPausado(false)} onTouchStart={()=>setPausado(true)}>
           <div className="flex transition-transform duration-700 ease-out" style={{transform:`translateX(-${i*100}%)`}}>
             {portfolioReal.map((projeto) => (
               <figure key={projeto.nome} className="w-full shrink-0">
@@ -442,7 +442,7 @@ function PortfolioReal() {
                   <p className="text-xs font-bold uppercase tracking-widest text-primary">{projeto.categoria}</p>
                   <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3">
                     <h3 className="font-display text-2xl font-extrabold sm:text-3xl">{projeto.nome}</h3>
-                    <a href={projeto.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir o site ${projeto.nome} em nova aba`} className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+                    <a href={projeto.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir o site ${projeto.nome} em nova aba`} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary hover:underline">
                       Abrir site <ArrowRight className="h-4 w-4" aria-hidden />
                     </a>
                   </div>
@@ -455,8 +455,8 @@ function PortfolioReal() {
           <button type="button" aria-label="Projeto anterior" onClick={()=>ir(i-1)} className="absolute left-3 top-[38%] flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 font-bold shadow"><ChevronLeft aria-hidden/></button>
           <button type="button" aria-label="Próximo projeto" onClick={()=>ir(i+1)} className="absolute right-3 top-[38%] flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 font-bold shadow"><ChevronRight aria-hidden/></button>
         </div>
-        <div className="mt-5 flex items-center justify-center gap-2">
-          {portfolioReal.map((projeto,n)=><button key={projeto.nome} type="button" aria-label={`Ver o projeto ${projeto.nome}`} aria-pressed={i===n} onClick={()=>ir(n)} className={`h-2.5 rounded-full transition-all ${i===n?"w-8 bg-primary":"w-2.5 bg-border"}`}/>)}
+        <div className="mt-2 flex items-center justify-center gap-1">
+          {portfolioReal.map((projeto,n)=><button key={projeto.nome} type="button" aria-label={`Ver o projeto ${projeto.nome}`} aria-pressed={i===n} onClick={()=>ir(n)} className="flex h-11 items-center px-1"><span className={`h-2.5 rounded-full transition-all ${i===n?"w-8 bg-primary":"w-2.5 bg-border"}`}/></button>)}
         </div>
       </div>
     </section>
@@ -464,11 +464,11 @@ function PortfolioReal() {
 }
 
 function QuizDestaque() {
-  return <section aria-labelledby="quiz-title" className="bg-light px-5 py-20 text-light-foreground">
+  return <section aria-labelledby="quiz-title" className="bg-light px-5 py-14 sm:py-20 text-light-foreground">
     <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-primary">Sites de quiz</p>
-        <h2 id="quiz-title" className="mt-4 text-4xl font-black sm:text-5xl">Perguntas que viram clientes.</h2>
+        <h2 id="quiz-title" className="mt-4 text-3xl font-black sm:text-5xl">Perguntas que viram clientes.</h2>
         <p className="mt-5 text-lg text-white/80">A pessoa responde um quiz rápido no celular. Cada resposta vira informação no seu banco de dados. No final, ela deixa o contato ou cai direto na sua página de venda.</p>
         <ul className="mt-6 space-y-3">{["Perguntas que qualificam quem está do outro lado","Banco de dados com as respostas de cada pessoa","Captura de WhatsApp, Instagram ou e-mail no final","Direciona para a landing page ou para o seu time chamar"].map(t=><li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-primary" aria-hidden />{t}</li>)}</ul>
         <p className="mt-7 text-sm text-white/80">Exemplo real no ar: o quiz <strong className="text-white">Crescer Certo</strong>, no portfólio acima. Projeto sob medida, com preço fechado no diagnóstico gratuito.</p>
@@ -495,7 +495,7 @@ function Demos() {
     ["Uma vitrine de imóveis organizada por categoria, com navegação simples.","Escolha uma categoria para simular uma busca de imóveis."],
     ["Uma interface para organizar horários e solicitações de atendimento.","Selecione um horário fictício para experimentar o fluxo."]
   ];
-  return <section id="demos" className="scroll-mt-20 border-y border-border bg-card px-5 py-20">
+  return <section id="demos" className="scroll-mt-20 border-y border-border bg-card px-5 py-14 sm:py-20">
     <div className="mx-auto max-w-6xl">
       <SectionTitle kicker="Estúdio de projetos" title="Veja como seu negócio pode conquistar mais oportunidades online" sub="Escolha seu segmento e experimente uma solução digital. Os quatro projetos são demonstrações fictícias, não trabalhos de clientes."/>
       <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">{demos.map((item,i)=><button key={item.seg} type="button" aria-pressed={active===i} onClick={()=>{setActive(i);setSelected("");setPage("Início");}} className={`rounded-xl border p-4 text-left ${active===i?"border-primary bg-background":"border-border"}`}><span className="block text-xs text-muted-foreground">PROJETO 0{i+1}</span><span className="mt-2 block font-bold">{item.seg}</span><span className="mt-1 block text-xs text-muted-foreground">{i===0?"Landing page":i===3?"Aplicativo web":"Site institucional"}</span></button>)}</div>
@@ -528,10 +528,10 @@ function CarrosselSites() {
     return ()=>clearInterval(t);
   },[pausado]);
   const ir=(n:number)=>setI((n+slides.length)%slides.length);
-  return <section aria-labelledby="carrossel-title" className="scroll-mt-20 px-5 py-20">
+  return <section aria-labelledby="carrossel-title" className="scroll-mt-20 px-5 py-14 sm:py-20">
     <div className="mx-auto max-w-6xl">
       <SectionTitle kicker="Exemplos por segmento" title="Um site pensado para o seu tipo de negócio" sub="Passe pelos exemplos e imagine a sua empresa apresentada assim, com a sua marca, suas fotos e seu WhatsApp."/>
-      <div className="relative mt-10 overflow-hidden rounded-3xl border border-border bg-card shadow-glow" onMouseEnter={()=>setPausado(true)} onMouseLeave={()=>setPausado(false)}>
+      <div className="relative mt-10 overflow-hidden rounded-3xl border border-border bg-card shadow-glow" onMouseEnter={()=>setPausado(true)} onMouseLeave={()=>setPausado(false)} onTouchStart={()=>setPausado(true)}>
         <div className="flex transition-transform duration-700 ease-out" style={{transform:`translateX(-${i*100}%)`}}>
           {slides.map(s=><figure key={s.img} className="w-full shrink-0">
             <img src={s.img} alt={s.titulo} className="aspect-[3/2] w-full object-cover" loading="lazy"/>
@@ -544,8 +544,8 @@ function CarrosselSites() {
         <button type="button" aria-label="Exemplo anterior" onClick={()=>ir(i-1)} className="absolute left-3 top-[38%] flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 font-bold shadow"><ChevronLeft aria-hidden/></button>
         <button type="button" aria-label="Próximo exemplo" onClick={()=>ir(i+1)} className="absolute right-3 top-[38%] flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 font-bold shadow"><ChevronRight aria-hidden/></button>
       </div>
-      <div className="mt-5 flex items-center justify-center gap-2">
-        {slides.map((s,n)=><button key={s.img} type="button" aria-label={`Ver ${s.titulo}`} aria-pressed={i===n} onClick={()=>ir(n)} className={`h-2.5 rounded-full transition-all ${i===n?"w-8 bg-primary":"w-2.5 bg-border"}`}/>)}
+      <div className="mt-2 flex items-center justify-center gap-1">
+        {slides.map((s,n)=><button key={s.img} type="button" aria-label={`Ver ${s.titulo}`} aria-pressed={i===n} onClick={()=>ir(n)} className="flex h-11 items-center px-1"><span className={`h-2.5 rounded-full transition-all ${i===n?"w-8 bg-primary":"w-2.5 bg-border"}`}/></button>)}
       </div>
       <p className="mt-4 text-center text-xs text-muted-foreground">Exemplos ilustrativos por segmento, com marcas fictícias. O seu site é feito sob medida para a sua empresa.</p>
     </div>
@@ -553,7 +553,7 @@ function CarrosselSites() {
 }
 
 function Especialidades() {
-  return <section className="px-5 py-20"><div className="mx-auto max-w-6xl"><SectionTitle kicker="Soluções por segmento" title="Cada negócio tem uma história diferente" sub="Adaptamos a experiência digital ao seu público e ao seu serviço."/><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[
+  return <section className="px-5 py-14 sm:py-20"><div className="mx-auto max-w-6xl"><SectionTitle kicker="Soluções por segmento" title="Cada negócio tem uma história diferente" sub="Adaptamos a experiência digital ao seu público e ao seu serviço."/><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[
     ["Advocacia","Apresente áreas de atuação e facilite o primeiro contato do cliente."],
     ["Medicina","Apresente especialidades e facilite o agendamento de consultas."],
     ["Odontologia","Mostre tratamentos e facilite pedidos de avaliação."],
@@ -567,7 +567,7 @@ function Especialidades() {
     ["Profissionais liberais","Apresente sua atuação e facilite o contato de novos clientes."],
     ["Prestadores de serviços","Mostre serviços, áreas atendidas e canais de contato."],
     ["Empreendedores digitais","Transforme uma ideia em uma ferramenta digital para vender."]
-  ].map(([title,desc])=><article key={title} className="fx-card rounded-2xl border border-border p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{desc}</p><a href="#diagnostico" className="mt-5 inline-block text-sm font-semibold text-primary">Conversar sobre meu projeto ↗</a></article>)}</div></div></section>;
+  ].map(([title,desc])=><article key={title} className="fx-card rounded-2xl border border-border p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{desc}</p><a href="#diagnostico" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary">Conversar sobre meu projeto ↗</a></article>)}</div></div></section>;
 }
 
 const passos = [
@@ -590,18 +590,19 @@ const comparativoLinhas = [
 
 function Comparativo() {
   return (
-    <section id="comparativo" aria-labelledby="c-t" className="scroll-mt-20 px-5 py-20">
+    <section id="comparativo" aria-labelledby="c-t" className="scroll-mt-20 px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Comparativo</p>
           <h2 id="c-t" className="mt-3 text-3xl font-black sm:text-4xl">Compare antes de decidir</h2>
           <p className="mt-4 text-muted-foreground">Preço, prazo e acompanhamento, lado a lado.</p>
         </div>
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-border">
-          <table className="w-full min-w-[640px] border-collapse bg-card text-sm">
+        <p className="mt-8 text-center text-sm font-semibold text-primary sm:hidden">Arraste para o lado para comparar →</p>
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-border sm:mt-10">
+          <table className="w-full min-w-[560px] border-collapse bg-card text-[13px] sm:text-sm">
             <thead>
               <tr className="border-b border-border text-left">
-                <th className="p-4 font-semibold"></th>
+                <th className="sticky left-0 bg-card p-3 font-semibold sm:p-4"></th>
                 <th className="p-4 font-extrabold text-primary">AVORA</th>
                 <th className="p-4 font-semibold">Freelancer</th>
                 <th className="p-4 font-semibold">Agência</th>
@@ -611,7 +612,7 @@ function Comparativo() {
             <tbody>
               {comparativoLinhas.map((l) => (
                 <tr key={l.item} className="border-b border-border last:border-0">
-                  <td className="p-4 font-semibold">{l.item}</td>
+                  <td className="sticky left-0 bg-card p-3 font-semibold sm:p-4">{l.item}</td>
                   <td className="p-4 font-bold text-primary">{l.avora}</td>
                   <td className="p-4 text-muted-foreground">{l.freelancer}</td>
                   <td className="p-4 text-muted-foreground">{l.agencia}</td>
@@ -628,7 +629,7 @@ function Comparativo() {
 
 function Processo() {
   return (
-    <section id="processo" aria-labelledby="p-t" className="scroll-mt-20 px-5 py-20">
+    <section id="processo" aria-labelledby="p-t" className="scroll-mt-20 px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Processo</p>
@@ -666,7 +667,7 @@ const faqs = [
 
 function Faq() {
   return (
-    <section id="faq" aria-labelledby="f-t" className="scroll-mt-20 bg-light px-5 py-20 text-light-foreground">
+    <section id="faq" aria-labelledby="f-t" className="scroll-mt-20 bg-light px-5 py-14 sm:py-20 text-light-foreground">
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Dúvidas frequentes</p>
@@ -706,7 +707,7 @@ function Agendamento() {
   const [hora,setHora]=useState("");
   const dataTexto=dias[dia].toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"});
   const link=hora?whatsappLink(`Olá! Quero agendar uma conversa sobre meu projeto na AVORA. ${dataTexto} às ${hora}. Pode confirmar?`):null;
-  return <section id="agendamento" aria-labelledby="agendamento-title" className="scroll-mt-20 px-5 py-20">
+  return <section id="agendamento" aria-labelledby="agendamento-title" className="scroll-mt-20 px-5 py-14 sm:py-20">
     <div className="mx-auto max-w-6xl">
       <SectionTitle kicker="Agendamento online" title="Escolha um horário e fale comigo" sub="Conversa gratuita de diagnóstico, sem compromisso. Você escolhe o dia e a hora, confirma no WhatsApp e eu respondo confirmando."/>
       <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-border bg-card p-6 shadow-glow sm:p-8">
@@ -754,7 +755,7 @@ function Diagnostico() {
 
   const field = "mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-3 text-base outline-hidden focus:border-primary focus:ring-2 focus:ring-ring";
   return (
-    <section id="diagnostico" aria-labelledby="g-t" className="scroll-mt-20 px-5 py-20">
+    <section id="diagnostico" aria-labelledby="g-t" className="scroll-mt-20 px-5 py-14 sm:py-20">
       <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Diagnóstico gratuito</p>

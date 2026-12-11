@@ -115,7 +115,7 @@ function Index() {
       </main>
       <a href={whatsappLink("Olá! Gostaria de conversar sobre um projeto na AVORA.") ?? "#diagnostico"} aria-label="Conversar pelo WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"><span aria-hidden className="fx-pulse-ring" /><MessageCircle aria-hidden /></a>
       <footer className="border-t border-border px-5 py-10 text-center text-sm text-muted-foreground">
-        <p className="font-display font-extrabold text-foreground">AVORA</p>
+        <p className="flex items-center gap-2 font-display font-extrabold text-foreground"><img src="./favicon.svg" alt="" className="h-7 w-7 rounded-md" />AVORA</p>
         <p className="mt-2">Landing pages, sites institucionais e apps para empreendedores.</p>
         <p className="mt-4">© {new Date().getFullYear()} AVORA</p>
       </footer>
@@ -128,7 +128,7 @@ function Header() {
   const links=[["#ofertas","Serviços e preços"],["#demos","Portfólio"],["#processo","Como funciona"],["#faq","Dúvidas"]];
   return <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
     <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
-      <a href="#conteudo" onClick={()=>setOpen(false)} className="font-display text-lg font-black tracking-tight">AVORA</a>
+      <a href="#conteudo" onClick={()=>setOpen(false)} className="flex items-center gap-2 font-display text-lg font-black tracking-tight"><img src="./favicon.svg" alt="" className="h-8 w-8 rounded-lg" />AVORA</a>
       <nav aria-label="Principal" className="hidden gap-6 text-sm text-muted-foreground md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:text-foreground">{label}</a>)}</nav>
       <div className="flex shrink-0 items-center gap-2"><a href="#diagnostico" onClick={()=>setOpen(false)} className="rounded-full bg-primary px-3 py-3 text-xs font-bold text-primary-foreground sm:text-sm">Orçamento</a><button type="button" aria-expanded={open} aria-controls="mobile-nav" aria-label={open?"Fechar menu":"Abrir menu"} onClick={()=>setOpen(!open)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-border md:hidden">{open?<span aria-hidden className="text-2xl">×</span>:<span aria-hidden className="text-xl">☰</span>}</button></div>
     </div>

@@ -389,6 +389,8 @@ const portfolioReal = [
     descricao: "Página de vendas do curso do Fabio Sousa, em domínio próprio, apresentando os 8 módulos do método e levando o visitante ao checkout.",
     url: "https://criativomagneticon1.com.br/",
     dominio: "criativomagneticon1.com.br",
+    img: "./portfolio/criativo-magnetico.svg",
+    alt: "Tela inicial do site Criativo Magnético, com a chamada Sua própria ideia merece atenção",
   },
   {
     nome: "AIRV Engenharia",
@@ -396,6 +398,8 @@ const portfolioReal = [
     descricao: "Site de automação industrial, projetos elétricos e segurança do trabalho, com portfólio de projetos como a rotativa Harris M200, a Rama na Colômbia e um centro de medição condominial.",
     url: "https://airv-safety-and-systems.lovable.app/",
     dominio: "airv-safety-and-systems.lovable.app",
+    img: "./portfolio/airv-engenharia.svg",
+    alt: "Tela inicial do site AIRV Engenharia, sobre automação, projetos elétricos e segurança do trabalho",
   },
   {
     nome: "Crescer Certo",
@@ -403,26 +407,50 @@ const portfolioReal = [
     descricao: "Quiz de captação de menos de 2 minutos para descobrir o perfil de quem quer ganhar dinheiro com produtos de saúde, bem-estar e perfumaria comprados todo mês.",
     url: "https://crescercerto.lovable.app",
     dominio: "crescercerto.lovable.app",
+    img: "./portfolio/crescer-certo.svg",
+    alt: "Tela inicial do quiz Crescer Certo, Descubra se você tem o perfil para ganhar dinheiro com produtos que as pessoas já compram todo mês",
   },
 ];
 
 function PortfolioReal() {
+  const [i,setI]=useState(0);
+  const [pausado,setPausado]=useState(false);
+  useEffect(()=>{
+    if(pausado) return;
+    const t=setInterval(()=>setI(v=>(v+1)%portfolioReal.length),6000);
+    return ()=>clearInterval(t);
+  },[pausado]);
+  const ir=(n:number)=>setI((n+portfolioReal.length)%portfolioReal.length);
   return (
     <section id="portfolio" className="scroll-mt-20 px-5 py-20">
       <div className="mx-auto max-w-6xl">
         <SectionTitle kicker="Portfólio" title="Projetos reais no ar" sub="Sites publicados que você pode abrir e conhecer agora. Abaixo, as demonstrações por segmento continuam identificadas como fictícias." />
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {portfolioReal.map((projeto) => (
-            <article key={projeto.nome} className="fx-card flex flex-col rounded-2xl border border-border p-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">{projeto.categoria}</p>
-              <h3 className="mt-3 text-2xl font-black">{projeto.nome}</h3>
-              <p className="mt-3 flex-1 text-sm text-muted-foreground">{projeto.descricao}</p>
-              <p className="mt-5 break-all text-xs text-muted-foreground">{projeto.dominio}</p>
-              <a href={projeto.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir o site ${projeto.nome} em nova aba`} className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
-                Abrir site <ArrowRight className="h-4 w-4" aria-hidden />
-              </a>
-            </article>
-          ))}
+        <div className="relative mt-10 overflow-hidden rounded-3xl border border-border bg-card shadow-glow" onMouseEnter={()=>setPausado(true)} onMouseLeave={()=>setPausado(false)} onFocus={()=>setPausado(true)} onBlur={()=>setPausado(false)}>
+          <div className="flex transition-transform duration-700 ease-out" style={{transform:`translateX(-${i*100}%)`}}>
+            {portfolioReal.map((projeto) => (
+              <figure key={projeto.nome} className="w-full shrink-0">
+                <a href={projeto.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir o site ${projeto.nome} em nova aba`} className="block">
+                  <img src={projeto.img} alt={projeto.alt} width="1200" height="700" loading="lazy" className="aspect-[12/7] w-full object-cover object-top" />
+                </a>
+                <figcaption className="px-6 py-6 sm:px-8">
+                  <p className="text-xs font-bold uppercase tracking-widest text-primary">{projeto.categoria}</p>
+                  <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3">
+                    <h3 className="font-display text-2xl font-extrabold sm:text-3xl">{projeto.nome}</h3>
+                    <a href={projeto.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir o site ${projeto.nome} em nova aba`} className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+                      Abrir site <ArrowRight className="h-4 w-4" aria-hidden />
+                    </a>
+                  </div>
+                  <p className="mt-3 max-w-3xl text-sm text-muted-foreground">{projeto.descricao}</p>
+                  <p className="mt-3 break-all text-xs text-muted-foreground">{projeto.dominio}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <button type="button" aria-label="Projeto anterior" onClick={()=>ir(i-1)} className="absolute left-3 top-[38%] flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 font-bold shadow"><ChevronLeft aria-hidden/></button>
+          <button type="button" aria-label="Próximo projeto" onClick={()=>ir(i+1)} className="absolute right-3 top-[38%] flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 font-bold shadow"><ChevronRight aria-hidden/></button>
+        </div>
+        <div className="mt-5 flex items-center justify-center gap-2">
+          {portfolioReal.map((projeto,n)=><button key={projeto.nome} type="button" aria-label={`Ver o projeto ${projeto.nome}`} aria-pressed={i===n} onClick={()=>ir(n)} className={`h-2.5 rounded-full transition-all ${i===n?"w-8 bg-primary":"w-2.5 bg-border"}`}/>)}
         </div>
       </div>
     </section>

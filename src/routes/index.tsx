@@ -257,7 +257,7 @@ function Fundador() {
   return (
     <section id="fundador" aria-labelledby="fundador-t" className="scroll-mt-20 px-5 py-20">
       <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[auto_1fr]">
-        <img src="./fundador.jpg" alt="Fábio Sousa, fundador da AVORA" width="224" height="224" loading="lazy" className="h-40 w-40 rounded-full border-2 border-primary object-cover sm:h-56 sm:w-56" />
+        <img src="./fundador.jpg" alt="Fábio Sousa, fundador da AVORA" width="402" height="600" loading="lazy" className="aspect-[2/3] w-56 rounded-2xl border-2 border-primary object-cover sm:w-64" />
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Quem está por trás</p>
           <h2 id="fundador-t" className="mt-3 text-3xl font-black sm:text-4xl">Quem faz o seu projeto</h2>

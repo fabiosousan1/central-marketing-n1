@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { z } from "zod";
 import {
   ArrowRight, Search, Smartphone, MessageCircle, LayoutTemplate,
-  Building2, AppWindow, Check, ChevronDown, Code, Palette, Cpu,
+  Building2, AppWindow, Check, ChevronDown, ChevronLeft, ChevronRight, Code, Palette, Cpu,
   Target, Zap, SlidersHorizontal,
 } from "lucide-react";
 import { whatsappLink } from "@/lib/site-config";
@@ -105,6 +105,7 @@ function Index() {
         <Reveal><AppsDestaque /></Reveal>
         <Reveal><PortfolioReal /></Reveal>
         <Reveal><Demos /></Reveal>
+        <Reveal><CarrosselSites /></Reveal>
         <Reveal><Especialidades /></Reveal>
         <Reveal><Diferenciais /></Reveal>
         <Reveal><Fundador /></Reveal>
@@ -454,6 +455,45 @@ function Demos() {
         </div>
       </div>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-muted-foreground">Seu projeto terá identidade e conteúdo próprios.</p><a href="#diagnostico" className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">Quero um projeto para meu negócio ↗</a></div>
+    </div>
+  </section>;
+}
+
+function CarrosselSites() {
+  const slides=[
+    {img:"./carrossel-clinica.jpg",titulo:"Site para clínica médica",texto:"Agendamento online, especialidades e confiança logo na primeira tela."},
+    {img:"./carrossel-advocacia.jpg",titulo:"Site para escritório de advocacia",texto:"Autoridade e credibilidade para o cliente chamar no WhatsApp."},
+    {img:"./carrossel-estetica.jpg",titulo:"Site para clínica de estética",texto:"Visual que vende o resultado antes da primeira conversa."},
+    {img:"./carrossel-imobiliaria.jpg",titulo:"Site para imobiliária",texto:"Busca de imóveis e destaque para os anúncios que mais vendem."},
+  ];
+  const [i,setI]=useState(0);
+  const [pausado,setPausado]=useState(false);
+  useEffect(()=>{
+    if(pausado) return;
+    const t=setInterval(()=>setI(v=>(v+1)%slides.length),4500);
+    return ()=>clearInterval(t);
+  },[pausado]);
+  const ir=(n:number)=>setI((n+slides.length)%slides.length);
+  return <section aria-labelledby="carrossel-title" className="scroll-mt-20 px-5 py-20">
+    <div className="mx-auto max-w-6xl">
+      <SectionTitle kicker="Exemplos por segmento" title="Um site pensado para o seu tipo de negócio" sub="Passe pelos exemplos e imagine a sua empresa apresentada assim, com a sua marca, suas fotos e seu WhatsApp."/>
+      <div className="relative mt-10 overflow-hidden rounded-3xl border border-border bg-card shadow-glow" onMouseEnter={()=>setPausado(true)} onMouseLeave={()=>setPausado(false)}>
+        <div className="flex transition-transform duration-700 ease-out" style={{transform:`translateX(-${i*100}%)`}}>
+          {slides.map(s=><figure key={s.img} className="w-full shrink-0">
+            <img src={s.img} alt={s.titulo} className="aspect-[3/2] w-full object-cover" loading="lazy"/>
+            <figcaption className="flex flex-wrap items-baseline justify-between gap-2 px-6 py-5">
+              <span className="font-display text-lg font-extrabold">{s.titulo}</span>
+              <span className="text-sm text-muted-foreground">{s.texto}</span>
+            </figcaption>
+          </figure>)}
+        </div>
+        <button type="button" aria-label="Exemplo anterior" onClick={()=>ir(i-1)} className="absolute left-3 top-[38%] flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 font-bold shadow"><ChevronLeft aria-hidden/></button>
+        <button type="button" aria-label="Próximo exemplo" onClick={()=>ir(i+1)} className="absolute right-3 top-[38%] flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 font-bold shadow"><ChevronRight aria-hidden/></button>
+      </div>
+      <div className="mt-5 flex items-center justify-center gap-2">
+        {slides.map((s,n)=><button key={s.img} type="button" aria-label={`Ver ${s.titulo}`} aria-pressed={i===n} onClick={()=>ir(n)} className={`h-2.5 rounded-full transition-all ${i===n?"w-8 bg-primary":"w-2.5 bg-border"}`}/>)}
+      </div>
+      <p className="mt-4 text-center text-xs text-muted-foreground">Exemplos ilustrativos por segmento, com marcas fictícias. O seu site é feito sob medida para a sua empresa.</p>
     </div>
   </section>;
 }

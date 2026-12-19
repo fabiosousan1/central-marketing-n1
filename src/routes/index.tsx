@@ -7,6 +7,7 @@ import {
   Target, Zap, SlidersHorizontal,
 } from "lucide-react";
 import { whatsappLink } from "@/lib/site-config";
+import { AvoraIntelligence } from "@/components/avora-intelligence";
 
 const TITLE = "AVORA — Landing pages, sites institucionais e apps para empreendedores";
 const DESC =
@@ -100,6 +101,7 @@ function Index() {
       <main id="conteudo">
         <Hero />
         <Marquee />
+        <Reveal><AvoraIntelligence /></Reveal>
         <Reveal><PortfolioReal /></Reveal>
         <Reveal><LandingDestaque /></Reveal>
         <Reveal><InstitucionalDestaque /></Reveal>
@@ -134,7 +136,7 @@ function Index() {
 
 function Header() {
   const [open,setOpen]=useState(false);
-  const links=[["#ofertas","Serviços e preços"],["#portfolio","Portfólio"],["#processo","Como funciona"],["#faq","Dúvidas"]];
+  const links=[["#avora-intelligence","Avora Intelligence"],["#ofertas","Serviços e preços"],["#portfolio","Portfólio"],["#processo","Como funciona"],["#faq","Dúvidas"]];
   return <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
     <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
       <a href="#conteudo" onClick={()=>setOpen(false)} className="flex items-center gap-2 font-display text-lg font-black tracking-tight"><img src="./favicon.svg" alt="" className="h-8 w-8 rounded-lg" />AVORA</a>

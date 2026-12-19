@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BrainCircuit, Check, MessageCircle, RotateCcw, Sparkles } from "lucide-react";
 import { avaliarIntelligence, type IntelligenceAnswers } from "@/lib/avora-intelligence";
 import { whatsappLink } from "@/lib/site-config";
+import { avoraIntelligenceFoto } from "@/assets/avora-intelligence-foto";
 
 type Key = keyof IntelligenceAnswers;
 const perguntas: { key: Key; titulo: string; ajuda: string; opcoes: [string, string][] }[] = [
@@ -145,7 +146,18 @@ export function AvoraIntelligence() {
                 <li key={item} className="flex gap-3"><Check className="h-5 w-5 shrink-0" aria-hidden />{item}</li>
               ))}
             </ul>
-            <p className="relative mt-8 text-xs text-primary-foreground/75">
+            <figure className="relative mt-6 lg:mt-8">
+              <img
+                src={avoraIntelligenceFoto}
+                alt="Fábio Sousa, fundador da AVORA, sentado em escritório com a marca Avora Intelligence ao fundo"
+                width={800}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="h-44 w-full rounded-3xl object-cover object-[center_18%] shadow-glow sm:h-60 lg:aspect-[4/3] lg:h-auto"
+              />
+            </figure>
+            <p className="relative mt-6 text-xs text-primary-foreground/75">
               Suas respostas ficam nesta tela e só são enviadas se você tocar no botão do WhatsApp e confirmar o envio.
             </p>
           </div>

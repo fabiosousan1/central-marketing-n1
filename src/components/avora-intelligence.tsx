@@ -77,10 +77,11 @@ export function AvoraIntelligence() {
   const [etapa, setEtapa] = useState(0);
   const [respostas, setRespostas] = useState<Partial<IntelligenceAnswers>>(vazio);
   const [empresa, setEmpresa] = useState("");
+  const [mostrarResultado, setMostrarResultado] = useState(false);
   const completo = perguntas.every((p) => respostas[p.key]);
   const resultado = useMemo(
-    () => (completo ? avaliarIntelligence(respostas as IntelligenceAnswers) : null),
-    [completo, respostas],
+    () => (completo && mostrarResultado ? avaliarIntelligence(respostas as IntelligenceAnswers) : null),
+    [completo, mostrarResultado, respostas],
   );
   const atual = perguntas[etapa]!;
   const progresso = resultado ? 100 : Math.round(((etapa + (respostas[atual.key] ? 1 : 0)) / perguntas.length) * 100);
@@ -93,6 +94,12 @@ export function AvoraIntelligence() {
     setRespostas(vazio);
     setEmpresa("");
     setEtapa(0);
+    setMostrarResultado(false);
+  }
+
+  function revisarRespostas() {
+    setMostrarResultado(false);
+    setEtapa(perguntas.length - 1);
   }
 
   const rotulo = (key: Key) => {
@@ -182,18 +189,29 @@ export function AvoraIntelligence() {
                   >
                     <ArrowLeft className="mr-2 h-5 w-5" aria-hidden /> Voltar
                   </button>
-                  <button
-                    type="button"
-                    disabled={!respostas[atual.key] || etapa === perguntas.length - 1}
-                    onClick={() => setEtapa((e) => Math.min(perguntas.length - 1, e + 1))}
-                    className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-primary px-5 font-bold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    Continuar <ArrowRight className="ml-2 h-5 w-5" aria-hidden />
-                  </button>
+                  {etapa === perguntas.length - 1 ? (
+                    <button
+                      type="button"
+                      disabled={!completo}
+                      onClick={() => setMostrarResultado(true)}
+                      className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-primary px-5 font-bold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <Sparkles className="mr-2 h-5 w-5" aria-hidden /> Ver meu diagnóstico
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={!respostas[atual.key]}
+                      onClick={() => setEtapa((e) => Math.min(perguntas.length - 1, e + 1))}
+                      className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-primary px-5 font-bold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Continuar <ArrowRight className="ml-2 h-5 w-5" aria-hidden />
+                    </button>
+                  )}
                 </div>
                 {etapa === perguntas.length - 1 && respostas[atual.key] && (
                   <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary">
-                    <Sparkles className="h-4 w-4" aria-hidden /> Resultado liberado abaixo.
+                    <Sparkles className="h-4 w-4" aria-hidden /> Confira sua escolha e toque em Ver meu diagnóstico quando estiver pronto. Você também pode voltar para revisar as respostas anteriores.
                   </p>
                 )}
               </div>
@@ -229,9 +247,14 @@ export function AvoraIntelligence() {
                     O WhatsApp desta página ainda não está configurado. Seu resultado continua visível nesta tela e nada foi enviado.
                   </p>
                 )}
-                <button type="button" onClick={reiniciar} className="mt-4 inline-flex min-h-11 items-center font-bold text-primary">
-                  <RotateCcw className="mr-2 h-4 w-4" aria-hidden /> Refazer diagnóstico
-                </button>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  <button type="button" onClick={revisarRespostas} className="inline-flex min-h-11 items-center font-bold text-primary">
+                    <ArrowLeft className="mr-2 h-4 w-4" aria-hidden /> Voltar e revisar respostas
+                  </button>
+                  <button type="button" onClick={reiniciar} className="inline-flex min-h-11 items-center font-bold text-primary">
+                    <RotateCcw className="mr-2 h-4 w-4" aria-hidden /> Refazer diagnóstico
+                  </button>
+                </div>
                 <p className="mt-3 text-xs text-muted-foreground">
                   Este é um diagnóstico inicial feito a partir das suas respostas. A recomendação final depende da conversa, do conteúdo da empresa e da validação do projeto.
                 </p>
